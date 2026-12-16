@@ -103,15 +103,16 @@
       }
 
       header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
         flex-wrap: wrap;
         gap: 8px;
-        padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+        padding: calc(10px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
       }
 
       header h1 {
-        width: 100%;
-        font-size: 0.875rem;
-        line-height: 1.25;
+        display: none;
       }
 
       .actions {
@@ -154,6 +155,28 @@
 
       .mobile-cv h2:first-child {
         margin-top: 0;
+      }
+
+      .mobile-cv .profile-name {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #f9fafb;
+        font-size: 1.55rem;
+        line-height: 1.2;
+      }
+
+      .mobile-cv .profile-title {
+        margin: 6px 0 2px;
+        color: #bfdbfe;
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+
+      .mobile-cv .profile-contact {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.9rem;
       }
 
       .mobile-cv h3 {
@@ -231,6 +254,12 @@
       title="Sergi Santana Ruiz — Curriculum Vitae"
     ></iframe>
     <article class="mobile-cv">
+      <h2 class="profile-name">Sergi Santana Ruiz</h2>
+      <p class="profile-title">Senior System Software Engineer</p>
+      <p class="profile-contact">Barcelona, Spain</p>
+      <p class="profile-contact"><a href="tel:+34686038997">+34 686 038 997</a> · <a href="mailto:sergi.santana.ruiz@gmail.com">sergi.santana.ruiz@gmail.com</a></p>
+      <p class="profile-contact"><a href="https://www.linkedin.com/in/sergi-santana-616866bb/">LinkedIn</a> · <a href="https://github.com/sergisantana">GitHub</a></p>
+
       <h2>Summary</h2>
       <p>Versatile Software Engineer with 10+ years of experience in software development, system architecture, and developer tooling. Experienced in browser-based platforms, workflow automation, and AI-assisted engineering, with a strong focus on developer productivity and cross-team collaboration.</p>
 
@@ -305,11 +334,6 @@
       <p class="role">Android Kotlin Developer Nanodegree (400H) · 2024, Online</p>
       <h3>Instituto Superior para el Desarrollo de Internet (ISDI)</h3>
       <p class="role">Specialized Program of 80H in UX Design · 2025, Barcelona, Spain</p>
-
-      <h2>Contact</h2>
-      <p>Barcelona, Spain · <a href="tel:+34686038997">+34 686 038 997</a></p>
-      <p><a href="mailto:sergi.santana.ruiz@gmail.com">sergi.santana.ruiz@gmail.com</a></p>
-      <p><a href="https://www.linkedin.com/in/sergi-santana-616866bb/">LinkedIn</a> · <a href="https://github.com/sergisantana">GitHub</a></p>
     </article>
   </main>
 </body>
