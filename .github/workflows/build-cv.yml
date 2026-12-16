@@ -17,17 +17,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX document
+      - name: Compile LaTeX documents
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: SergiSantanaCV.tex
+          root_file: |
+            cv/SergiSantanaCV_EN.tex
+            cv/SergiSantanaCV_ES.tex
+            cv/SergiSantanaCV_CA.tex
 
       - name: Prepare GitHub Pages artifact
         run: |
           mkdir -p _site
-          cp SergiSantanaCV.pdf _site/Sergi_Santana_Ruiz_CV.pdf
+          cp cv/SergiSantanaCV_EN.pdf _site/Sergi_Santana_Ruiz_CV.pdf
+          cp cv/SergiSantanaCV_ES.pdf _site/Sergi_Santana_Ruiz_CV_ES.pdf
+          cp cv/SergiSantanaCV_CA.pdf _site/Sergi_Santana_Ruiz_CV_CA.pdf
           cp index.html _site/index.html
-          cp style.css _site/style.css
+          cp -r assets js _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
