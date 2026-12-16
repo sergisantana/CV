@@ -25,7 +25,7 @@ jobs:
       - name: Prepare GitHub Pages artifact
         run: |
           mkdir -p _site
-          cp cv.pdf _site/Sergi_Santana_Ruiz_CV.pdf
+          cp SergiSantanaCV.pdf _site/Sergi_Santana_Ruiz_CV.pdf
           cp index.html _site/index.html
 
       - name: Upload Pages artifact
