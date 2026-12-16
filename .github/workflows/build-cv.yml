@@ -24,6 +24,7 @@ jobs:
             cv/SergiSantanaCV_EN.tex
             cv/SergiSantanaCV_ES.tex
             cv/SergiSantanaCV_CA.tex
+          work_in_root_file_dir: true
 
       - name: Prepare GitHub Pages artifact
         run: |
