@@ -5,18 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111827" />
   <title>Sergi Santana Ruiz — Senior System Software Engineer</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <header>
-    <h1>Sergi Santana Ruiz — Curriculum Vitae</h1>
+    <h1 id="site-title">Sergi Santana Ruiz — Curriculum Vitae</h1>
+    <nav class="language-switcher" aria-label="Language selector">
+      <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="true" title="English">
+        <img src="assets/images/en.svg" alt="" /><span>EN</span>
+      </button>
+      <button class="language-button" type="button" data-language="es" aria-label="Español" aria-pressed="false" title="Español">
+        <img src="assets/images/es.svg" alt="" /><span>ES</span>
+      </button>
+      <button class="language-button" type="button" data-language="ca" aria-label="Català" aria-pressed="false" title="Català">
+        <img src="assets/images/ca.svg" alt="" /><span>CA</span>
+      </button>
+    </nav>
     <div class="actions">
-      <a href="Sergi_Santana_Ruiz_CV.pdf" target="_blank" rel="noopener">Open PDF</a>
-      <a href="Sergi_Santana_Ruiz_CV.pdf" download>Download</a>
+      <a id="open-pdf" href="Sergi_Santana_Ruiz_CV.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a id="download-pdf" href="Sergi_Santana_Ruiz_CV.pdf" download>Download</a>
     </div>
+    <p id="language-status" class="language-status" role="status" aria-live="polite"></p>
   </header>
   <main>
     <iframe
+      id="cv-pdf"
       src="Sergi_Santana_Ruiz_CV.pdf#view=FitH"
       title="Sergi Santana Ruiz — Curriculum Vitae"
     ></iframe>
@@ -103,5 +116,6 @@
       <p class="role">Specialized Program of 80H in UX Design · 2025, Barcelona, Spain</p>
     </article>
   </main>
+  <script src="js/language.js" defer></script>
 </body>
 </html>

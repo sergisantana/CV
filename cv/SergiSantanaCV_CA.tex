@@ -1,0 +1,168 @@
+% Currículum en català
+% Basat en: https://github.com/sb2nov/resume (MIT)
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[left=0.72in, right=0.72in, top=0.62in, bottom=0.65in]{geometry}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[catalan]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{lastpage}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{14pt}
+\fancyfoot[R]{\footnotesize\color{Gray} Pàgina \thepage\ de \pageref{LastPage}}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=4pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=2.5pt, topsep=3pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \scshape Sergi Santana Ruiz} \\[4pt]
+    {\small Barcelona, Espanya} \\[4pt]
+    \small
+    \mbox{\raisebox{-0.1\height}\faPhone\ +34 686 038 997} \quad$\cdot$\quad
+    \mbox{\href{mailto:sergi.santana.ruiz@gmail.com}{\raisebox{-0.15\height}\faEnvelope\ sergi.santana.ruiz@gmail.com}} \\[3pt]
+    \mbox{\href{https://www.linkedin.com/in/sergi-santana-616866bb/}{\raisebox{-0.15\height}\faLinkedin\ linkedin.com/in/sergisantana}} \quad$\cdot$\quad
+    \mbox{\href{https://github.com/sergisantana}{\raisebox{-0.15\height}\faGithub\ github.com/sergisantana}}
+\end{center}
+\vspace{2pt}
+
+\section{Resum}
+\resumeSubHeadingListStart
+  \resumeItem{Enginyer de programari versàtil amb més de 10 anys d'experiència en desenvolupament de programari, arquitectura de sistemes i eines per a desenvolupadors. Especialitzat en plataformes basades en navegador, automatització de fluxos de treball i enginyeria assistida per IA, amb especial atenció a la productivitat i la col·laboració entre equips.}
+\resumeSubHeadingListEnd
+
+\section{Experiència}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+      {SEAT, S.A. / CUPRA}{gen. 2022 -- actualitat}
+      {Enginyer sènior de programari de sistemes}{Barcelona, Espanya}
+    \resumeItemListStart
+      \resumeItem{\textbf{Arquitectura i integració de programari:} Disseny i integració de components de programari en plataformes Android Automotive i AOSP, resolent reptes complexos d'integració a escala de sistema.}
+      \resumeItem{\textbf{Eines i automatització per a desenvolupadors:} Desenvolupament d'eines internes, scripts de Python i Bash, i fluxos automatitzats amb GitHub Actions per simplificar el desenvolupament, la integració, les proves i la depuració de programari.}
+      \resumeItem{\textbf{Enginyeria assistida per IA:} Exploració i impuls de pràctiques de desenvolupament assistides per IA, incloent-hi agents de programació i proves automatitzades, per millorar la productivitat.}
+      \resumeItem{\textbf{Lideratge tècnic transversal:} Impuls de l'alineament tècnic i de pràctiques d'enginyeria compartides entre equips internacionals i multidisciplinaris.}
+      \resumeItem{\textbf{Qualitat del programari i integració contínua:} Col·laboració en proves automatitzades i fluxos de CI/CD per millorar la fiabilitat de la integració i la preparació de les versions.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Universitat Politècnica de Catalunya (UPC)}{set. 2024 -- actualitat}
+      {Professor associat -- Màster en Electricitat i Electrònica de l'Automòbil (ELTICA)}{Barcelona, Espanya}
+    \resumeItemListStart
+      \resumeItem{\textbf{Formació en enginyeria del programari:} Ensenyament de fonaments de desenvolupament de programari mitjançant tallers pràctics de programació i exemples reals d'enginyeria.}
+      \resumeItem{\textbf{Mentoria tècnica:} Supervisió de treballs finals de màster, orientant l'alumnat en disseny, implementació i resolució de problemes tècnics.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Volkswagen Group Services}{març 2021 -- des. 2021}
+      {Enginyer d'aplicacions web per a vehicles}{Barcelona, Espanya}
+    \resumeItemListStart
+      \resumeItem{\textbf{Aplicacions basades en navegador:} Desenvolupament i desplegament d'aplicacions web de producció en plataformes d'automoció basades en Chromium, Angular, TypeScript i JavaScript.}
+      \resumeItem{\textbf{Eines per a desenvolupadors:} Creació d'eines internes per simular senyals del vehicle i facilitar el desenvolupament, la integració i la depuració sense maquinari físic.}
+      \resumeItem{\textbf{Biblioteques compartides:} Col·laboració en components d'interfície i biblioteques reutilitzables per millorar la coherència i reduir duplicacions.}
+      \resumeItem{\textbf{Integracions de tercers:} Integració d'API i SDK externs, gestionant autenticació, serveis multimèdia i compatibilitat en entorns de navegador integrat.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Capgemini Engineering Barcelona}{des. 2017 -- març 2021}
+      {Responsable de plataforma WebApp}{Espanya}
+    \resumeItemListStart
+      \resumeItem{\textbf{Enginyeria de plataformes de navegador:} Responsabilitat tècnica d'una plataforma integrada d'aplicacions web basada en Chromium i tecnologies d'execució de JavaScript.}
+      \resumeItem{\textbf{Fiabilitat i integració de plataformes:} Investigació de problemes de compatibilitat, definició de requisits tècnics i coordinació de la integració amb equips d'enginyeria i proveïdors.}
+      \resumeItem{\textbf{Automatització de proves:} Desenvolupament de scripts de Python i Bash per automatitzar la validació de plataformes, les proves d'integració i tasques d'enginyeria repetitives.}
+      \resumeItem{\textbf{Estàndards tècnics:} Definició d'especificacions, directrius d'integració i documentació tècnica per facilitar un desenvolupament i desplegament coherents.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Vicente Torns}{oct. 2015 -- des. 2017}
+      {Desenvolupador de programari i web}{Espanya}
+    \resumeItemListStart
+      \resumeItem{\textbf{Desenvolupament de programari intern:} Desenvolupament d'aplicacions web amb JavaScript i jQuery per automatitzar processos de fabricació i gestió de la producció.}
+      \resumeItem{\textbf{Bases de dades i automatització de processos:} Desenvolupament de procediments emmagatzemats SQL i eines en Visual Basic per millorar la integritat de les dades i automatitzar operacions logístiques.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Divulgació i participació en el sector}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Google Automotive Partner Bootcamp -- San Francisco (2025 i 2026):} Participació en tallers tècnics sobre Android Automotive, enginyeria de plataformes i tecnologies per a desenvolupadors.}
+  \resumeItem{\textbf{Ponència convidada -- CASA SEAT / UPF (2026):} Divulgació sobre enginyeria de programari per a l'automoció i tecnologies de vehicles connectats per a estudiants universitaris.}
+  \resumeItem{\textbf{Ponència convidada -- MEMEnginy / UAB (2026):} Sessió tècnica sobre desenvolupament de programari i trajectòries professionals a la indústria de l'automoció.}
+\resumeSubHeadingListEnd
+
+\section{Competències tècniques}
+\begin{itemize}[leftmargin=0.0in, label={}, itemsep=3pt]
+  \small
+  \item{\textbf{Programació:} Python, JavaScript, TypeScript, Kotlin, Java, Bash, SQL}
+  \item{\textbf{Navegadors i entorns d'execució:} Chromium, V8, Node.js, Angular, Web APIs}
+  \item{\textbf{Eines i automatització:} Git, CI/CD, proves automatitzades, Gradle, ADB, GitHub Copilot}
+  \item{\textbf{Plataformes i infraestructura:} Linux, Docker, AWS, Android Automotive OS, AOSP}
+  \item{\textbf{Enginyeria de programari:} integració de sistemes, API REST, arquitectura modular, depuració, documentació tècnica}
+  \item{\textbf{Desenvolupament assistit per IA:} LLM, agents de programació amb IA, fluxos d'enginyeria assistits per IA}
+  \item{\textbf{Idiomes:} castellà (nadiu), català (nadiu), anglès (competència professional)}
+\end{itemize}
+
+\section{Formació}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Universitat Politècnica de Catalunya (UPC)}{2009 -- 2015}
+    {Grau en Enginyeria de Sistemes Audiovisuals}{Barcelona, Espanya}
+  \resumeItemListStart
+    \resumeItem{\textbf{Treball de fi de grau:} Disseny i implementació d'un amplificador d'àudio de classe D -- Nota: 10/10 (Matrícula d'Honor).}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Udacity}{}
+    {Nanodegree de desenvolupament Android amb Kotlin (400 h)}{2024, en línia}
+
+  \resumeSubheading
+    {Instituto Superior para el Desarrollo de Internet (ISDI)}{}
+    {Programa especialitzat de 80 h en Disseny UX}{2025, Barcelona, Espanya}
+
+\resumeSubHeadingListEnd
+
+\end{document}
