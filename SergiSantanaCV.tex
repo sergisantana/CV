@@ -1,14 +1,12 @@
 %-------------------------
-% Resume in Latex
-% Author : Jake Gutierrez
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
+% Resume in LaTeX
+% Based on: https://github.com/sb2nov/resume (MIT)
 %------------------------
 
-\documentclass[letterpaper,10pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 \usepackage{latexsym}
-\usepackage[empty]{fullpage}
+\usepackage[left=0.72in, right=0.72in, top=0.62in, bottom=0.65in]{geometry}
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
@@ -19,72 +17,50 @@
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{fontawesome5}
-\usepackage{multicol}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
+\usepackage{lastpage}
 \input{glyphtounicode}
 
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
+%----------FOOTER & HEADER----------
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
+\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins for clean 2-page layout
-\addtolength{\oddsidemargin}{-0.55in}
-\addtolength{\evensidemargin}{-0.55in}
-\addtolength{\textwidth}{1.1in}
-\addtolength{\topmargin}{-.65in}
-\addtolength{\textheight}{1.3in}
+\setlength{\footskip}{14pt}
+\fancyfoot[R]{\footnotesize\color{Gray} Page \thepage\ of \pageref{LastPage}}
 
 \urlstyle{same}
-
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
+%----------SECTIONS FORMATTING----------
 \titleformat{\section}{
-  \vspace{-3pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+  \vspace{4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
 
-% Ensure that generate pdf is machine readable/ATS parsable
+% Ensure generated PDF is machine readable / ATS parsable
 \pdfgentounicode=1
 
-%-------------------------
-% Custom commands
+%----------CUSTOM COMMANDS----------
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+  \item\small{#1}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{2pt}\item
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-6pt}
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-2pt}
 }
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=4pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=2.5pt, topsep=3pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -93,115 +69,115 @@
 
 %----------HEADING----------
 \begin{center}
-    {\Huge \scshape Sergi Santana Ruiz} \\ \vspace{2pt}
-    Barcelona, Spain \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +34 686 038 997 ~
-    \href{mailto:sergi.santana.ruiz@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{sergi.santana.ruiz@gmail.com}} ~
-    \href{https://linkedin.com/in/sergisantana}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin.com/in/sergisantana}} ~
-    \href{https://github.com/sergisantana}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/sergisantana}}
-    \vspace{-6pt}
+    {\Huge \scshape Sergi Santana Ruiz} \\[4pt]
+    {\small Barcelona, Spain} \\[4pt]
+    \small
+    \mbox{\raisebox{-0.1\height}\faPhone\ +34 686 038 997} \quad$\cdot$\quad
+    \mbox{\href{mailto:sergi.santana.ruiz@gmail.com}{\raisebox{-0.15\height}\faEnvelope\ sergi.santana.ruiz@gmail.com}} \\[3pt]
+    \mbox{\href{https://www.linkedin.com/in/sergi-santana-616866bb/}{\raisebox{-0.15\height}\faLinkedin\ linkedin.com/in/sergisantana}} \quad$\cdot$\quad
+    \mbox{\href{https://github.com/sergisantana}{\raisebox{-0.15\height}\faGithub\ github.com/sergisantana}}
 \end{center}
+\vspace{2pt}
 
 %----------SUMMARY----------
 \section{Summary}
 \resumeSubHeadingListStart
-  \resumeItem{Versatile Senior System Software Engineer with 10+ years of experience designing scalable software architectures, internal developer tooling, and automated CI/CD pipelines. Experienced in operating complex production systems, driving technical standards across global teams, and mentoring engineers.}
+  \resumeItem{Versatile Software Engineer with 10+ years of experience in software development, system architecture, and developer tooling. Experienced in browser-based platforms, workflow automation, and AI-assisted engineering, with a strong focus on developer productivity and cross-team collaboration.}
 \resumeSubHeadingListEnd
-\vspace{-10pt}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {SEAT, S.A. / CUPRA}{Current}
+      {SEAT, S.A. / CUPRA}{Jan 2022 - Present}
       {Senior System Software Engineer}{Barcelona, Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{System Architecture:} Lead software architecture for in-vehicle applications and platform layers across Android Automotive OS and AOSP, aligning multi-brand product requirements with scalable, maintainable system designs.}
-        \resumeItem{\textbf{CI/CD \& Test Automation:} Architect and scale CI/CD pipelines and AI-driven end-to-end automated testing workflows to accelerate integration, catch regressions early, and improve release over-the-air updates confidence.}
-        \resumeItem{\textbf{Cross-Team Technical Leadership:} Drive technical decision-making, code and architecture standards, and cross-functional collaboration across platform, product, and QA teams.}
-        \resumeItem{\textbf{Technical Mentoring:} Mentor junior engineers and apprentices on Kotlin, Clean Architecture, and automotive software workflows through hands-on project delivery.}
-      \resumeItemListEnd
+    \resumeItemListStart
+      \resumeItem{\textbf{Software Architecture \& Integration:} Design and integrate software components across Android Automotive and AOSP platforms, solving complex system-level integration challenges.}
+      \resumeItem{\textbf{Developer Tooling \& Automation:} Develop internal tools, Python/Bash scripts, and automated workflows with GitHub Actions to simplify software development, integration, testing, and debugging.}
+      \resumeItem{\textbf{AI-Assisted Engineering:} Explore and promote AI-assisted development practices, including coding agents and automated testing, to improve developer productivity.}
+      \resumeItem{\textbf{Cross-Team Technical Leadership:} Drive technical alignment and shared engineering practices across international, cross-functional development teams.}
+      \resumeItem{\textbf{Software Quality \& CI/CD:} Contribute to automated testing and CI/CD workflows to improve integration reliability and release readiness.}
+    \resumeItemListEnd
 
     \resumeSubheading
       {Universitat Polit\`ecnica de Catalunya (UPC)}{Sep 2024 -- Present}
       {Associate Professor -- Master's in Automotive Electricity and Electronics (ELTICA)}{Barcelona, Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{Graduate Teaching:} Teach the ``Introduction to Software Development'' course within the ELTICA Master's program, translating software engineering fundamentals and automotive system concepts into hands-on workshops.}
-        \resumeItem{\textbf{Master's Thesis Tutoring:} Tutor and advise students on their Master's Final Projects, guiding software architecture, clean code implementation, and end-to-end technical delivery.}
-      \resumeItemListEnd
+    \resumeItemListStart
+      \resumeItem{\textbf{Software Engineering Education:} Teach software development fundamentals through practical programming workshops and real-world engineering examples.}
+      \resumeItem{\textbf{Technical Mentoring:} Supervise Master's Final Projects, guiding students through software design, implementation, and technical problem-solving.}
+    \resumeItemListEnd
 
     \resumeSubheading
-      {Volkswagen Group Services}{Previous}
+      {Volkswagen Group Services}{Mar 2021 - Dec 2021}
       {In-Car Web Applications Engineer}{Barcelona, Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{In-Vehicle Web Applications:} Designed, built, and deployed to million of vehicles embedded in-car web applications---including the CUPRA Store and in-vehicle authentication/login flows---using Angular and TypeScript for automotive infotainment systems.}
-        \resumeItem{\textbf{UI Kit \& Developer Tooling:} Collaborated across teams to build internal developer tools to simulate vehicle signals and a shared UI library, standardizing vehicle integration and accelerating the development of new in-car web applications.}
-        \resumeItem{\textbf{Third-Party SDK \& API Integration:} Integrated external services and automotive SDKs---including Amazon Alexa, Google Maps APIs, Spotify SDK, and Apple Music---managing authentication, media playback, and real-time data flows within the head-unit environment.}
-      \resumeItemListEnd
+    \resumeItemListStart
+      \resumeItem{\textbf{Browser-Based Applications:} Developed and deployed production web applications on Chromium-based automotive platforms using Angular, TypeScript, and JavaScript.}
+      \resumeItem{\textbf{Developer Tooling:} Built internal tools to simulate vehicle signals, simplifying application development, integration, and debugging without physical hardware.}
+      \resumeItem{\textbf{Shared Libraries:} Contributed to reusable UI components and development libraries, improving consistency and reducing duplicated implementation effort.}
+      \resumeItem{\textbf{Third-Party Integrations:} Integrated external APIs and SDKs, handling authentication, media services, and runtime compatibility in embedded browser environments.}
+    \resumeItemListEnd
 
     \resumeSubheading
-      {Capgemini Enginering Barcelona}{Previous}
+      {Capgemini Engineering Barcelona}{Dec 2017 - Mar 2021}
       {WebApp Platform Owner}{Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{WebApp Platform Ownership (Chromium \& V8):} Owned technical governance for the Volkswagen Group in-car WebApp Platform, built on a customized Chromium browser and Node.js / V8 runtime, ensuring reliable web execution across vehicle infotainment systems.}
-        \resumeItem{\textbf{Technical Specifications \& Vendor Alignment:} Authored system requirements, architecture documentation, and integration guidelines for Tier-1 suppliers, bridging platform capabilities with third-party and in-vehicle web applications.}
-        \resumeItem{\textbf{Automated Platform Testing:} Developed automated test suites and validation scripts in Python and Bash to verify platform stability, runtime behavior, and compliance across supplier builds.}
-      \resumeItemListEnd
+    \resumeItemListStart
+      \resumeItem{\textbf{Browser Platform Engineering:} Provided technical ownership of an embedded web application platform based on Chromium and JavaScript runtime technologies.}
+      \resumeItem{\textbf{Platform Reliability \& Integration:} Investigated runtime compatibility issues, defined technical requirements, and coordinated integration with engineering teams and suppliers.}
+      \resumeItem{\textbf{Test Automation:} Developed Python and Bash scripts to automate platform validation, integration testing, and repetitive engineering workflows.}
+      \resumeItem{\textbf{Technical Standards:} Defined platform specifications, integration guidelines, and technical documentation to support consistent development and deployment.}
+    \resumeItemListEnd
 
     \resumeSubheading
-      {Vicente Torns}{Earlier}
+      {Vicente Torns}{Oct 2015 - Dec 2017}
       {Software / Web Developer}{Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{Manufacturing Web Applications:} Developed and maintained internal web applications using JavaScript and jQuery to automate and manage production work orders across manufacturing operations.}
-        \resumeItem{\textbf{Database Administration \& Logistics Tooling:} Managed corporate relational databases, writing automated stored procedures for data normalization and integrity, and built Visual Basic desktop tools to streamline logistics workflows.}
-      \resumeItemListEnd
+    \resumeItemListStart
+      \resumeItem{\textbf{Internal Software Development:} Developed web applications using JavaScript and jQuery to automate manufacturing and production management workflows.}
+      \resumeItem{\textbf{Database \& Workflow Automation:} Developed SQL stored procedures and Visual Basic tools to improve data integrity and automate logistics operations.}
+    \resumeItemListEnd
 
   \resumeSubHeadingListEnd
-\vspace{-12pt}
-
 
 %-----------SPEAKING & TRAINING-----------
-\section{Speaking, Industry Events \& Technical Training}
-  \resumeSubHeadingListStart
-    \resumeItem{\textbf{Guest Speaker -- University \& Industry Events:} Delivered technical talks on automotive software architecture, Kotlin, and connected vehicle UX at \textbf{CASA SEAT} for \textbf{Universitat Pompeu Fabra (UPF)} students (Mar 2026) and at \textbf{MEMEnginy} at \textbf{Universitat Aut\`onoma de Barcelona (UAB)} (Mar 2026).}
-    \resumeItem{\textbf{Google Automotive Partner Bootcamp (2025 \& 2026):} VW Group representative at Google's engineering bootcamps in \textbf{San Francisco}, collaborating on Android Automotive ecosystem integration, platform tooling, and next-generation in-vehicle experiences.}
-  \resumeSubHeadingListEnd
-\vspace{-12pt}
+\section{Speaking \& Industry Engagement}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Guest Speaker -- CASA SEAT / UPF (2026):} Shared insights into automotive software engineering and connected vehicle technologies with university students.}
+  \resumeItem{\textbf{Guest Speaker -- MEMEnginy / UAB (2026):} Delivered a technical session on software development and engineering careers in the automotive industry.}
+  \resumeItem{\textbf{Google Automotive Partner Bootcamp -- San Francisco (2025 \& 2026):} Participated in technical workshops on Android Automotive, platform engineering, and developer technologies.}
+\resumeSubHeadingListEnd
 
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Kotlin, Java, TypeScript, JavaScript, Python, Bash, SQL} \\
-     \textbf{Systems \& Platforms}{: Android Automotive OS (AAOS), AOSP (Android 13--15), Linux, Chromium, Node.js / V8} \\
-     \textbf{Architecture \& Frameworks}{: MVVM, Modular Architecture, Runtime Resource Overlays (RRO), Jetpack Compose, Angular} \\
-     \textbf{CI/CD, Cloud \& Tooling}{: CI/CD Pipelines, AI-Driven E2E Test Automation, AWS, Docker, Git, ADB, Gradle} \\
-     \textbf{Integrations \& APIs}{: RESTful APIs, VHAL, Alexa Automotive SDK, Google Maps APIs, Spotify / Apple Music SDKs} \\
-     \textbf{Spoken Languages}{: English (Professional Working Proficiency), Spanish (Native), Catalan (Native)}
-    }}
- \end{itemize}
-\vspace{-12pt}
+\begin{itemize}[leftmargin=0.0in, label={}, itemsep=3pt]
+  \small
+  \item{\textbf{Programming:} Python, JavaScript, TypeScript, Kotlin, Java, Bash, SQL}
+  \item{\textbf{Browser \& Runtime Technologies:} Chromium, V8, Node.js, Angular, Web APIs}
+  \item{\textbf{Developer Tooling \& Automation:} Git, CI/CD, Automated Testing, Gradle, ADB, GitHub Copilot}
+  \item{\textbf{Platforms \& Infrastructure:} Linux, Docker, AWS, Android Automotive OS, AOSP}
+  \item{\textbf{Software Engineering:} System Integration, REST APIs, Modular Architecture, Debugging, Technical Documentation}
+  \item{\textbf{AI-Assisted Development:} LLMs, AI Coding Agents, AI-Assisted Engineering Workflows}
+  \item{\textbf{Languages:} Spanish (Native), Catalan (Native), English (Professional Working Proficiency)}
+\end{itemize}
 
 %-----------EDUCATION-----------
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Universitat Polit\`ecnica de Catalunya (UPC)}{2009 -- 2015}
-      {B.Sc. in Audiovisual Systems Engineering (Computer Programming \& Software Applications)}{Barcelona, Spain}
-      \resumeItemListStart
-        \resumeItem{\textbf{Bachelor's Thesis:} \textit{Design and Implementation of a Class D Audio Amplifier} --- \textbf{Grade: 10/10 (With Honors)}.}
-      \resumeItemListEnd
+\resumeSubHeadingListStart
 
-    \resumeSubheading
-      {Udacity}{400 Hours}
-      {Android Kotlin Developer Nanodegree Program}{Online}
-      \vspace{-2pt}
+  \resumeSubheading
+    {Universitat Polit\`ecnica de Catalunya (UPC)}{2009 -- 2015}
+    {B.Sc. in Audiovisual Systems Engineering}{Barcelona, Spain}
+  \resumeItemListStart
+    \resumeItem{\textbf{Bachelor's Thesis:} Design and Implementation of a Class D Audio Amplifier -- Grade: 10/10 (With Honors).}
+  \resumeItemListEnd
 
-    \resumeSubheading
-      {ISDI (Instituto Superior para el Desarrollo de Internet)}{120 Hours}
-      {Specialized Program in User Experience (UX) Design}{Barcelona, Spain}
-  \resumeSubHeadingListEnd
-\vspace{-10pt}
+  \resumeSubheading
+    {Udacity}{}
+    {Android Kotlin Developer Nanodegree}{Online}
+
+  \resumeSubheading
+    {ISDI}{}
+    {Specialized Program in UX Design}{Barcelona, Spain}
+
+\resumeSubHeadingListEnd
 
 \end{document}
