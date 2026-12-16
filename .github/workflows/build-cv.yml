@@ -27,6 +27,7 @@ jobs:
           mkdir -p _site
           cp SergiSantanaCV.pdf _site/Sergi_Santana_Ruiz_CV.pdf
           cp index.html _site/index.html
+          cp style.css _site/style.css
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
