@@ -55,7 +55,6 @@ header h1 {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-width: 56px;
   min-height: 40px;
   padding: 6px 8px;
   border: 1px solid #4b5563;
@@ -66,6 +65,14 @@ header h1 {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.language-code {
+  display: none;
+}
+
+.language-name {
+  display: inline;
 }
 
 .language-button img {
@@ -186,6 +193,14 @@ iframe {
   .language-button {
     min-width: 68px;
     min-height: 40px;
+  }
+
+  .language-code {
+    display: inline;
+  }
+
+  .language-name {
+    display: none;
   }
 
   .actions a {
