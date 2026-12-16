@@ -67,14 +67,6 @@ header h1 {
   cursor: pointer;
 }
 
-.language-code {
-  display: none;
-}
-
-.language-name {
-  display: inline;
-}
-
 .language-button img {
   display: block;
   width: 20px;
@@ -193,14 +185,6 @@ iframe {
   .language-button {
     min-width: 68px;
     min-height: 40px;
-  }
-
-  .language-code {
-    display: inline;
-  }
-
-  .language-name {
-    display: none;
   }
 
   .actions a {
