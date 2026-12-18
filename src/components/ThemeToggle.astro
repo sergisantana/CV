@@ -1,12 +1,13 @@
 ---
 import { siteContent } from "../data/content";
+import { stripInlineTextFormatting } from "../utils/inlineText";
 ---
 
 <button
   class="inline-flex size-10 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:border-accent hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-accent dark:hover:text-accent"
   type="button"
   data-theme-toggle
-  aria-label={siteContent.themeToggle.label}
+  aria-label={stripInlineTextFormatting(siteContent.themeToggle.label)}
   aria-pressed="false"
 >
   <svg aria-hidden="true" data-sun viewBox="0 0 24 24" class="hidden size-4 fill-none stroke-current dark:block" stroke-width="1.7">

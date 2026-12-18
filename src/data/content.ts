@@ -178,7 +178,7 @@ export const experience: Experience[] = [
     company: "SEAT, S.A. / CUPRA",
     dates: "Jan 2022 — Present",
     bullets: [
-      "Set cross-brand AOSP platform standards.",
+      "Set cross-brand **AOSP platform standards**.",
       "Build internal tooling and AI-powered automation.",
       "Improve CI/CD reliability for connected-car software.",
     ],

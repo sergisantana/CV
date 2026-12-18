@@ -1,4 +1,6 @@
 ---
+import RichText from "./RichText.astro";
+
 interface Props {
   id: string;
   eyebrow: string;
@@ -10,9 +12,9 @@ const { id, eyebrow, title } = Astro.props;
 
 <div class="mb-10" data-reveal>
   <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-secondary">
-    {eyebrow}
+    <RichText text={eyebrow} />
   </p>
   <h2 id={id} class="mt-2 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
-    {title}
+    <RichText text={title} />
   </h2>
 </div>

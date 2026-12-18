@@ -1,6 +1,7 @@
 ---
 import { siteContent } from "../data/content";
 import IconLink from "./IconLink.astro";
+import RichText from "./RichText.astro";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
@@ -11,7 +12,7 @@ import SectionHeading from "./SectionHeading.astro";
     title={siteContent.sections.contact.title}
   />
   <p class="max-w-prose text-stone-600 dark:text-stone-400">
-    {siteContent.contact.description}
+    <RichText text={siteContent.contact.description} />
   </p>
   <div class="mt-5 flex flex-wrap items-center gap-3">
     <a
