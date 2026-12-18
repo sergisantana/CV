@@ -38,12 +38,12 @@ The generated `public/cv-sergi-santana.pdf` is intentionally not committed as a 
 
 ## Update content
 
-- Edit the role entries in [`src/data/experience.ts`](./src/data/experience.ts).
-- Add or update talks and events in [`src/data/talks.ts`](./src/data/talks.ts), including their links and photo captions.
-- Add skills and academy entries in [`src/data/skills.ts`](./src/data/skills.ts) and [`src/data/academy.ts`](./src/data/academy.ts).
+- Edit all website copy and section data in [`src/data/content.ts`](./src/data/content.ts), including About, navigation, contact, skills, Academy, Talks, and experience.
+- Experience descriptions use a `bullets` array. Add or remove strings in an experience entry to change the rendered bullet list; the layout updates automatically.
+- Talk photos are imported in `src/data/content.ts` from `src/assets/images/`, where Astro optimizes them at build time.
 - The About avatar uses `public/images/avatar-idle.png` by default and `public/images/avatar-wave.png` for the greeting; replace those files to update its two states. Talk photos go in `src/assets/images/`.
-- Official organization logos are stored in `public/images/logos/`; the MWC 2025 image is imported from `src/assets/logos/` for build-time optimization. Technology logos used by Skills are stored locally in `public/images/skills/`.
-- Update the introduction, contact information, or page layout in the corresponding Astro components under `src/components/`.
+- Official organization logos are stored in `public/images/logos/`. Technology logos used by Skills are stored locally in `public/images/skills/`.
+- Astro components under `src/components/` control layout and styling; edit these when changing presentation rather than copy.
 - The PDF CV sources remain in `cv/`. The deployment workflow compiles all three LaTeX documents before building the site.
 - Run `npm run build` and `npm test` to check the static output locally. The automated workflow also verifies that all PDFs and the project-site base paths are present before deployment.
 
