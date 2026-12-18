@@ -36,6 +36,7 @@ export const experience: Experience[] = [
     subtitle: "Master's in Automotive Electricity and Electronics (ELTICA)",
     company: "Universitat Politècnica de Catalunya (UPC)",
     dates: "Sep 2024 — Present",
+    current: true,
     summary: "Teach software development fundamentals and mentor master's students through their final projects.",
     logo: [
       {

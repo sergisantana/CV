@@ -239,7 +239,11 @@ test("sticky navigation, timeline, reveals, and email copy feedback are present"
   assert.ok(html.includes('data-copy-email="sergi.santana.ruiz@gmail.com"'));
   assert.ok(html.includes("experience-timeline"));
   assert.ok(html.includes("current-role"));
-  assert.equal((html.match(/class="[^"]*\bcurrent-role\b/g) ?? []).length, 1, "Only the SEAT role should have the active timeline node");
+  assert.equal(
+    (html.match(/class="[^"]*\bcurrent-role\b/g) ?? []).length,
+    2,
+    "SEAT and Associate Professor should both have active timeline nodes",
+  );
   for (const token of [
     "--canvas: #ffffff",
     "--surface: #f4f4f5",
