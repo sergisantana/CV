@@ -215,6 +215,12 @@ test("experience and skills render CV content with linked documentation", () => 
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes('href="https://cms.upc.edu/esp/estudis/formacio/curs/200200/master-formacio-permanent-electricitat-electronica-automobil-eltica-2026-27/"'));
   assert.ok(html.includes('h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5'));
+  const experienceStart = html.indexOf('<section id="experience"');
+  const experienceEnd = html.indexOf('<section id="skills"', experienceStart);
+  const experience = html.slice(experienceStart, experienceEnd);
+  assert.ok(experience.includes("md:hidden"), "The compact Experience logo should be used below desktop");
+  assert.ok(experience.includes("hidden md:block"), "The full-size Experience logo should be inside the desktop card");
+  assert.ok(experience.includes("h-12 w-36 px-2.5"), "Desktop Experience logos should use the original card size");
   assert.ok(
     html.indexOf("Senior System Software Engineer") < html.indexOf("Associate Professor"),
     "UPC teaching experience should follow the SEAT role",
@@ -314,6 +320,9 @@ test("academy renders the TFG in Education and links supervised projects", () =>
     academy.includes("h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5"),
     "Academy logos should stay compact on mobile and scale up on larger screens",
   );
+  assert.ok(academy.includes("sm:hidden"), "The outside Academy metadata row should be mobile-only");
+  assert.ok(academy.includes("hidden flex-col items-start gap-2 border-t border-hairline pt-3 sm:flex"));
+  assert.ok(academy.includes("h-12 w-36 px-2.5"), "Desktop Academy logos should be inside their cards");
   assert.ok(!academy.includes("h-10 w-24 px-2"));
   const educationStart = academy.indexOf("<article");
   const educationEnd = academy.indexOf("</article>", educationStart);
@@ -322,6 +331,7 @@ test("academy renders the TFG in Education and links supervised projects", () =>
   const educationTitle = educationCard.indexOf("B.Sc. in Audiovisual Systems Engineering");
   assert.ok(educationCategory < educationTitle);
   assert.ok(!educationCard.slice(educationCategory, educationTitle).includes("<img"), "Logo should not occupy space above the Education title");
+  assert.ok(educationCard.indexOf('src="/CV/images/logos/upc.svg"') > educationTitle, "The desktop Education logo should follow the card content");
   assert.ok(academy.includes('href="https://www.udacity.com/"'));
   assert.ok(academy.includes('href="https://masters.isdi.education/pmax-negocios-v2/"'));
   assert.ok(academy.includes('<div class="grid gap-3">'), "Academy entries should display as full-width rows");
@@ -337,6 +347,10 @@ test("academy renders the TFG in Education and links supervised projects", () =>
     const cardEnd = academy.indexOf("</li>", titleIndex);
     const card = academy.slice(cardStart, cardEnd);
     assert.ok(card.indexOf(year) < card.indexOf(`src="/CV/images/logos/${logo}"`), `${year} should precede its university logo`);
+    assert.ok(
+      card.lastIndexOf(`src="/CV/images/logos/${logo}"`) > card.indexOf('class="order-2 interactive-card'),
+      `${year} desktop logo should be inside its card`,
+    );
   }
   const projectTitle = "Development of Infotainment App to display racing vehicle signals";
   const projectTitleIndex = academy.indexOf(projectTitle);
@@ -355,6 +369,9 @@ test("talks are rendered from the data collection", () => {
   const memTopicIndex = html.indexOf("Software development and careers in automotive engineering", memEventIndex);
   const memDateIndex = html.indexOf("2026", talksStart);
   const memLogoIndex = html.indexOf('src="/CV/images/logos/memenginy.svg"', talksStart);
+  const memDesktopLogoIndex = html.indexOf('src="/CV/images/logos/memenginy.svg"', memLogoIndex + 1);
+  const memArticleStart = html.lastIndexOf("<article", memEventIndex);
+  const memArticleEnd = html.indexOf("</article>", memEventIndex);
 
   for (const event of [
     "CASA SEAT / UPF",
@@ -386,7 +403,10 @@ test("talks are rendered from the data collection", () => {
   assert.ok(html.includes('alt="Sergi Santana speaking at the MEMEnginy event at UAB"'));
   assert.ok(html.includes("/CV/_astro/"));
   assert.ok(memEventIndex < memTopicIndex, "Talk card should lead with the event name");
-  assert.ok(memDateIndex < memLogoIndex && memLogoIndex < memEventIndex, "Talk metadata and logo should precede the card content");
+  assert.ok(memDateIndex < memLogoIndex && memLogoIndex < memArticleStart, "Mobile talk metadata should be outside the card");
+  assert.ok(memDesktopLogoIndex > memEventIndex && memDesktopLogoIndex < memArticleEnd, "Desktop talk logo should be inside the card");
+  assert.ok(html.includes("sm:hidden"), "The outside Talks metadata row should be mobile-only");
+  assert.ok(html.includes("h-12 w-36 px-2.5"), "Desktop Talks logos should be inside their cards");
 });
 
 test("organization logos are local, accessible, and use initials when unavailable", () => {
@@ -421,13 +441,19 @@ test("organization logos are local, accessible, and use initials when unavailabl
   assert.ok(seatCard.includes('src="/CV/images/logos/seat-cupra.svg"'));
   assert.ok(seatCard.includes("dark:hidden"));
   assert.ok(seatCard.includes("hidden dark:block"));
+  assert.ok(seatCard.indexOf('src="/CV/images/logos/seat-sa-lockup.png"') < seatCard.indexOf('<div class="experience-card">'));
+  assert.ok(seatCard.lastIndexOf('src="/CV/images/logos/seat-sa-lockup.png"') > seatCard.indexOf('<div class="experience-card">'));
 
   assert.ok(html.includes('src="/CV/images/logos/vicente-torns.png"'));
   assert.ok(html.includes('alt="Vicente Torns logo"'));
   assert.ok(!html.includes("object-contain grayscale"), "Company, event, and skill logos should retain their original colors");
   const mwcEventIndex = html.indexOf("Mobile World Congress (MWC) Open Innovation Challenge 2025");
   const mwcLogoIndex = html.indexOf('src="/CV/images/logos/accio.png"');
-  assert.ok(mwcLogoIndex < mwcEventIndex, "Talk logo should sit beside the date outside the content card");
+  const mwcDesktopLogoIndex = html.indexOf('src="/CV/images/logos/accio.png"', mwcLogoIndex + 1);
+  const mwcArticleStart = html.lastIndexOf("<article", mwcEventIndex);
+  const mwcArticleEnd = html.indexOf("</article>", mwcEventIndex);
+  assert.ok(mwcLogoIndex < mwcArticleStart, "Mobile talk logo should sit beside the date outside the content card");
+  assert.ok(mwcDesktopLogoIndex > mwcEventIndex && mwcDesktopLogoIndex < mwcArticleEnd, "Desktop talk logo should be inside the content card");
   assert.ok(!html.includes("MWC Open Innovation Challenge 2025 event logo"));
   assert.ok(
     html.includes("h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5"),
