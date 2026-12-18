@@ -1,4 +1,7 @@
 ---
+import RichText from "./RichText.astro";
+import { stripInlineTextFormatting } from "../utils/inlineText";
+
 interface Props {
   href: string;
   label: string;
@@ -12,7 +15,7 @@ const external = kind !== "email";
 <a
   class="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-zinc-600 transition-colors hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-accent"
   href={href}
-  aria-label={label}
+  aria-label={stripInlineTextFormatting(label)}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
 >
@@ -32,5 +35,5 @@ const external = kind !== "email";
       <path d="m4 7 8 6 8-6"></path>
     </svg>
   )}
-  <span>{label}</span>
+  <span><RichText text={label} /></span>
 </a>

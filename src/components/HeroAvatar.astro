@@ -1,6 +1,8 @@
 ---
 import { siteContent } from "../data/content";
+import { stripInlineTextFormatting } from "../utils/inlineText";
 import { withBase } from "../utils/siteUrl";
+import RichText from "./RichText.astro";
 ---
 
 <figure
@@ -10,7 +12,7 @@ import { withBase } from "../utils/siteUrl";
   <button
     class="hero-avatar-trigger group relative block size-full rounded-full"
     type="button"
-    aria-label={siteContent.avatar.toggleLabel}
+    aria-label={stripInlineTextFormatting(siteContent.avatar.toggleLabel)}
     aria-pressed="false"
     data-avatar-trigger
   >
@@ -50,7 +52,7 @@ import { withBase } from "../utils/siteUrl";
       aria-hidden="true"
       data-avatar-greeting
     >
-      {siteContent.avatar.greeting}
+      <RichText text={siteContent.avatar.greeting} />
     </span>
   </button>
 </figure>

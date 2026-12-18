@@ -182,8 +182,9 @@ test("experience and skills render CV content with linked documentation", () => 
   const bulletListEnd = seniorArticle.indexOf("</ul>", bulletListStart);
   const bulletList = seniorArticle.slice(bulletListStart, bulletListEnd);
   assert.equal((bulletList.match(/<li\b/g) ?? []).length, 3, "Experience should render every item in the editable bullets array");
+  assert.ok(bulletList.includes("<strong>AOSP platform standards</strong>"), "Inline bold markers should render as strong text");
+  assert.ok(!bulletList.includes("**"), "Formatting markers should not appear in rendered copy");
   for (const bullet of [
-    "Set cross-brand AOSP platform standards.",
     "Build internal tooling and AI-powered automation.",
     "Improve CI/CD reliability for connected-car software.",
   ]) {

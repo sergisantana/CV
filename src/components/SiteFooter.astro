@@ -1,10 +1,11 @@
 ---
 import { siteContent } from "../data/content";
+import RichText from "./RichText.astro";
 ---
 
 <footer class="border-t border-stone-200 py-6 dark:border-stone-800">
   <div class="mx-auto flex max-w-5xl flex-col gap-2 px-6 text-xs text-zinc-600 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <p>{siteContent.footer.copyright}</p>
-    <p>{siteContent.footer.builtWith}</p>
+    <p><RichText text={siteContent.footer.copyright} /></p>
+    <p><RichText text={siteContent.footer.builtWith} /></p>
   </div>
 </footer>

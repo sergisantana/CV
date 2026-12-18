@@ -40,6 +40,7 @@ The generated `public/cv-sergi-santana.pdf` is intentionally not committed as a 
 
 - Edit all website copy and section data in [`src/data/content.ts`](./src/data/content.ts), including About, navigation, contact, skills, Academy, Talks, and experience.
 - Experience descriptions use a `bullets` array. Add or remove strings in an experience entry to change the rendered bullet list; the layout updates automatically.
+- Wrap any words in rendered copy with `**double asterisks**` to display them in bold. For example: `"Build **Android Automotive** platforms."`
 - Talk photos are imported in `src/data/content.ts` from `src/assets/images/`, where Astro optimizes them at build time.
 - The About avatar uses `public/images/avatar-idle.png` by default and `public/images/avatar-wave.png` for the greeting; replace those files to update its two states. Talk photos go in `src/assets/images/`.
 - Official organization logos are stored in `public/images/logos/`. Technology logos used by Skills are stored locally in `public/images/skills/`.
