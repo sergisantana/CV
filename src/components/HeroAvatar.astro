@@ -1,3 +1,7 @@
+---
+import { withBase } from "../utils/siteUrl";
+---
+
 <figure
   class="hero-avatar order-1 mx-0 mb-4 aspect-square w-20 md:order-2 md:mx-auto md:mb-0 md:w-full md:max-w-[19rem]"
   data-hero-avatar
@@ -15,7 +19,7 @@
     >
       <img
         class="hero-avatar-image absolute inset-0 size-full rounded-full object-cover opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
-        src="/images/avatar-idle.png"
+        src={withBase("images/avatar-idle.png")}
         alt=""
         aria-hidden="true"
         width="512"
@@ -27,7 +31,7 @@
       />
       <img
         class="hero-avatar-image absolute inset-0 size-full rounded-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
-        src="/images/avatar-wave.png"
+        src={withBase("images/avatar-wave.png")}
         alt=""
         aria-hidden="true"
         width="512"

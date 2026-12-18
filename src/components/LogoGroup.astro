@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { BrandLogo } from "../data/brandLogo";
+import { withBase } from "../utils/siteUrl";
 
 interface Props {
   logo: BrandLogo[];
@@ -45,7 +46,7 @@ const imageSize = (mark: BrandLogo) => {
         />
       ) : mark.src ? (
         <img
-          src={mark.src}
+          src={withBase(mark.src)}
           alt={mark.alt}
           class:list={["max-w-full object-contain", imageSize(mark)]}
           loading="lazy"
