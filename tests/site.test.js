@@ -392,6 +392,7 @@ test("organization logos are local, accessible, and use initials when unavailabl
   const html = read("index.html");
   const localLogos = [
     "seat-cupra.svg",
+    "seat-sa-lockup.png",
     "vw-group-services.svg",
     "capgemini-engineering.svg",
     "memenginy.svg",
@@ -410,6 +411,15 @@ test("organization logos are local, accessible, and use initials when unavailabl
     assert.ok(readFileSync(file).length > 0, `Missing built logo: ${filename}`);
     assert.ok(html.includes(`src="/CV/images/logos/${filename}"`), `Logo not rendered: ${filename}`);
   }
+
+  const seatExperienceIndex = html.indexOf("SEAT, S.A. / CUPRA");
+  const seatCardStart = html.lastIndexOf("<article", seatExperienceIndex);
+  const seatCardEnd = html.indexOf("</article>", seatExperienceIndex);
+  const seatCard = html.slice(seatCardStart, seatCardEnd);
+  assert.ok(seatCard.includes('src="/CV/images/logos/seat-sa-lockup.png"'));
+  assert.ok(seatCard.includes('src="/CV/images/logos/seat-cupra.svg"'));
+  assert.ok(seatCard.includes("dark:hidden"));
+  assert.ok(seatCard.includes("hidden dark:block"));
 
   assert.ok(html.includes('src="/CV/images/logos/vicente-torns.png"'));
   assert.ok(html.includes('alt="Vicente Torns logo"'));

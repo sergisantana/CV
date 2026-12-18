@@ -24,10 +24,10 @@ export const experience: Experience[] = [
     current: true,
     logo: [
       {
-        src: "/images/logos/seat-cupra.svg",
-        alt: "SEAT and CUPRA Media Center logo",
+        src: "/images/logos/seat-sa-lockup.png",
+        darkSrc: "/images/logos/seat-cupra.svg",
+        alt: "SEAT S.A. and CUPRA logo",
         initials: "SEAT/CUPRA",
-        surface: "dark",
       },
     ],
   },
