@@ -53,7 +53,7 @@ test("production page has metadata, accessible navigation, and all requested sec
     'name="description"',
     'property="og:title"',
     'rel="canonical"',
-    'href="/favicon.svg"',
+    'href="/CV/favicon.svg"',
     'aria-label="Main navigation"',
     'aria-label="Mobile navigation"',
     'aria-label="Toggle color theme"',
@@ -81,7 +81,7 @@ test("production page has metadata, accessible navigation, and all requested sec
     'aria-labelledby="academy-title"',
     'aria-labelledby="talks-title"',
     'aria-labelledby="contact-title"',
-    'href="/cv-sergi-santana.pdf"',
+    'href="/CV/cv-sergi-santana.pdf"',
   ]) {
     assert.ok(html.includes(fragment), `Missing required page feature: ${fragment}`);
   }
@@ -127,8 +127,8 @@ test("production page has metadata, accessible navigation, and all requested sec
   assert.ok(avatar.includes('aria-label="Toggle greeting avatar"'));
   assert.ok(avatar.includes('aria-pressed="false"'));
   assert.ok(avatar.includes('role="status"'));
-  assert.ok(avatar.includes('src="/images/avatar-idle.png"'));
-  assert.ok(avatar.includes('src="/images/avatar-wave.png"'));
+  assert.ok(avatar.includes('src="/CV/images/avatar-idle.png"'));
+  assert.ok(avatar.includes('src="/CV/images/avatar-wave.png"'));
   assert.equal((avatar.match(/loading="eager"/g) ?? []).length, 2);
   assert.ok(avatar.includes("transition-opacity duration-300"));
   assert.ok(avatar.includes("motion-reduce:transition-none"));
@@ -204,7 +204,7 @@ test("experience and skills render CV content with linked documentation", () => 
   for (const filename of skillLogos) {
     const file = path.join(dist, "images", "skills", filename);
     assert.ok(readFileSync(file).length > 0, `Missing skill logo: ${filename}`);
-    assert.ok(skills.includes(`src="/images/skills/${filename}"`), `Skill logo not rendered: ${filename}`);
+    assert.ok(skills.includes(`src="/CV/images/skills/${filename}"`), `Skill logo not rendered: ${filename}`);
   }
   const linuxLogo = readFileSync(path.join(dist, "images", "skills", "linux.svg"), "utf8");
   assert.match(linuxLogo, /<title>Tux, the Linux mascot, by Larry Ewing and The GIMP<\/title>/);
@@ -307,7 +307,7 @@ test("academy renders the TFG in Education and links supervised projects", () =>
   assert.ok(!academy.includes("Associate Professor"));
   assert.ok(!academy.includes("Academic publications"));
   assert.ok(academy.includes("Universitat Autònoma de Barcelona (UAB)"));
-  assert.ok(academy.includes('src="/images/logos/uab.png"'));
+  assert.ok(academy.includes('src="/CV/images/logos/uab.png"'));
   assert.ok(academy.includes('alt="Universitat Autònoma de Barcelona logo"'));
   assert.ok(academy.includes("h-12 w-36 px-2.5"), "Academy logos should use the larger Experience logo size");
   assert.ok(!academy.includes("h-10 w-24 px-2"));
@@ -333,7 +333,7 @@ test("academy renders the TFG in Education and links supervised projects", () =>
     const cardStart = academy.lastIndexOf("<li", titleIndex);
     const cardEnd = academy.indexOf("</li>", titleIndex);
     const card = academy.slice(cardStart, cardEnd);
-    assert.ok(card.indexOf(year) < card.indexOf(`src="/images/logos/${logo}"`), `${year} should precede its university logo`);
+    assert.ok(card.indexOf(year) < card.indexOf(`src="/CV/images/logos/${logo}"`), `${year} should precede its university logo`);
   }
   const projectTitle = "Development of Infotainment App to display racing vehicle signals";
   const projectTitleIndex = academy.indexOf(projectTitle);
@@ -374,17 +374,17 @@ test("talks are rendered from the data collection", () => {
   assert.ok(html.includes("Speaking at MEMEnginy, Universitat Autònoma de Barcelona."));
   assert.ok(html.includes("Talk at CASA SEAT with the UPF Engineering Hub."));
   assert.ok(html.includes('alt="Sergi Santana standing in front of the Android statue at Google"'));
-  assert.ok(html.includes('src="/images/logos/google.svg"'));
+  assert.ok(html.includes('src="/CV/images/logos/google.svg"'));
   assert.ok(html.includes('alt="Google logo"'));
   assert.ok(html.includes("At the Google Automotive Partner Bootcamp in San Francisco."));
-  assert.match(html, /src="\/_astro\/gapb-sergisantana\.[^"]+\.webp"/);
+  assert.match(html, /src="\/CV\/_astro\/gapb-sergi[^"]+\.webp"/);
   assert.ok(html.includes("aspect-[4/5]"));
   assert.ok(!html.includes("Android for Cars documentation"));
   assert.ok(!html.includes('href="https://developer.android.com/training/cars"'));
   assert.ok(html.includes('alt="Sergi Santana speaking at the MEMEnginy event at UAB"'));
-  assert.ok(html.includes("/_astro/"));
+  assert.ok(html.includes("/CV/_astro/"));
   assert.ok(memEventIndex < memTopicIndex, "Talk card should lead with the event name");
-  assert.ok(memArticle.indexOf("2026") < memArticle.indexOf('src="/images/logos/memenginy.svg"'), "Event logo should follow the year");
+  assert.ok(memArticle.indexOf("2026") < memArticle.indexOf('src="/CV/images/logos/memenginy.svg"'), "Event logo should follow the year");
 });
 
 test("organization logos are local, accessible, and use initials when unavailable", () => {
@@ -407,24 +407,26 @@ test("organization logos are local, accessible, and use initials when unavailabl
   for (const filename of localLogos) {
     const file = path.join(dist, "images", "logos", filename);
     assert.ok(readFileSync(file).length > 0, `Missing built logo: ${filename}`);
-    assert.ok(html.includes(`src="/images/logos/${filename}"`), `Logo not rendered: ${filename}`);
+    assert.ok(html.includes(`src="/CV/images/logos/${filename}"`), `Logo not rendered: ${filename}`);
   }
 
-  assert.ok(html.includes('src="/images/logos/vicente-torns.png"'));
+  assert.ok(html.includes('src="/CV/images/logos/vicente-torns.png"'));
   assert.ok(html.includes('alt="Vicente Torns logo"'));
   assert.ok(!html.includes("object-contain grayscale"), "Company, event, and skill logos should retain their original colors");
   const mwcEventIndex = html.indexOf("Mobile World Congress (MWC) Open Innovation Challenge 2025");
   const mwcCardStart = html.lastIndexOf("<article", mwcEventIndex);
   const mwcCardEnd = html.indexOf("</article>", mwcEventIndex);
   const mwcCard = html.slice(mwcCardStart, mwcCardEnd);
-  assert.ok(mwcCard.includes('src="/images/logos/accio.png"'));
+  assert.ok(mwcCard.includes('src="/CV/images/logos/accio.png"'));
   assert.ok(!mwcCard.includes("MWC Open Innovation Challenge 2025 event logo"));
   assert.ok(mwcCard.includes("h-12 w-36 px-2.5"), "Talk logos should use the larger Experience logo size");
   assert.ok(!mwcCard.includes("h-8 w-20 px-1.5"));
 });
 
-test("custom domain and CV links are included in the Pages output", () => {
-  assert.equal(read("CNAME").trim(), "sergisantana.dev");
+test("GitHub Pages project base and CV links are included in the Pages output", () => {
+  const html = read("index.html");
+  assert.ok(html.includes('href="https://sergisantana.github.io/CV/"'));
+  assert.ok(html.includes('href="/CV/cv-sergi-santana.pdf"'));
   const copyScript = readFileSync(path.join(root, "scripts/copy-cvs.mjs"), "utf8");
   assert.ok(copyScript.includes('"cv/SergiSantanaCV_EN.pdf", "public/cv-sergi-santana.pdf"'));
   assert.ok(copyScript.includes('"cv/SergiSantanaCV_ES.pdf", "public/Sergi_Santana_Ruiz_CV_ES.pdf"'));

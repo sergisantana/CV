@@ -13,11 +13,11 @@ This repository contains Sergi Santana Ruiz's Astro and Tailwind CSS portfolio, 
 - `src/data/experience.ts` and `src/data/talks.ts` hold the data-driven work history and public events.
 - `src/components/` contains the reusable Astro page sections and controls; `src/layouts/Layout.astro` owns metadata and the color theme bootstrap.
 - `src/styles/global.css` imports Tailwind CSS and holds global accessibility and motion preferences.
-- `public/CNAME` declares the custom GitHub Pages domain. `scripts/copy-cvs.mjs` stages compiled CV PDFs into the static public directory.
+- `astro.config.mjs` configures the GitHub Pages project URL and `/CV` base path. `scripts/copy-cvs.mjs` stages compiled CV PDFs into the static public directory.
 
 ## Change guidance
 
 - Update `src/data/experience.ts` for career entries and `src/data/talks.ts` for events; keep descriptions and dates consistent with the LaTeX CV sources.
 - Keep the requested PDF path `/cv-sergi-santana.pdf` stable. The deploy workflow compiles all three TeX sources and stages the English, Spanish, and Catalan PDFs before building Astro.
 - Keep links keyboard accessible, respect reduced-motion preferences, and preserve semantic heading structure when modifying components.
-- Run `npm run build` followed by `npm test` to validate the generated site. The deployment workflow performs the same checks and verifies that the PDF files and `CNAME` are in `dist/`. Run `git diff --check` as a final whitespace check.
+- Run `npm run build` followed by `npm test` to validate the generated site. The deployment workflow performs the same checks and verifies that the PDFs and `/CV` URLs are present in `dist/`. Run `git diff --check` as a final whitespace check.

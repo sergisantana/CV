@@ -50,7 +50,8 @@ jobs:
           test -s dist/cv-sergi-santana.pdf
           test -s dist/Sergi_Santana_Ruiz_CV_ES.pdf
           test -s dist/Sergi_Santana_Ruiz_CV_CA.pdf
-          test "$(cat dist/CNAME)" = "sergisantana.dev"
+          grep -q 'https://sergisantana.github.io/CV/' dist/index.html
+          grep -q 'href="/CV/_astro/' dist/index.html
 
   deploy:
     needs: build
