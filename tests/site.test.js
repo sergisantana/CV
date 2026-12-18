@@ -148,6 +148,9 @@ test("production page has metadata, accessible navigation, and all requested sec
 
 test("experience and skills render CV content with linked documentation", () => {
   const html = read("index.html");
+  const experienceStart = html.indexOf('<section id="experience"');
+  const experienceEnd = html.indexOf('<section id="skills"', experienceStart);
+  const experience = html.slice(experienceStart, experienceEnd);
   const skillsStart = html.indexOf('<section id="skills"');
   const skillsEnd = html.indexOf('<section id="academy"', skillsStart);
   const skills = html.slice(skillsStart, skillsEnd);
@@ -169,6 +172,22 @@ test("experience and skills render CV content with linked documentation", () => 
     "Claude",
   ]) {
     assert.ok(html.includes(item), `Missing portfolio content: ${item}`);
+  }
+
+  const seniorRoleStart = experience.indexOf("Senior System Software Engineer");
+  const seniorArticleStart = experience.lastIndexOf("<article", seniorRoleStart);
+  const seniorArticleEnd = experience.indexOf("</article>", seniorRoleStart);
+  const seniorArticle = experience.slice(seniorArticleStart, seniorArticleEnd);
+  const bulletListStart = seniorArticle.indexOf('<ul class="mt-4">');
+  const bulletListEnd = seniorArticle.indexOf("</ul>", bulletListStart);
+  const bulletList = seniorArticle.slice(bulletListStart, bulletListEnd);
+  assert.equal((bulletList.match(/<li\b/g) ?? []).length, 3, "Experience should render every item in the editable bullets array");
+  for (const bullet of [
+    "Set cross-brand AOSP platform standards.",
+    "Build internal tooling and AI-powered automation.",
+    "Improve CI/CD reliability for connected-car software.",
+  ]) {
+    assert.ok(bulletList.includes(bullet), `Missing experience bullet: ${bullet}`);
   }
 
   for (const language of ["Spanish", "Catalan", "English"]) {
@@ -215,9 +234,6 @@ test("experience and skills render CV content with linked documentation", () => 
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes('href="https://cms.upc.edu/esp/estudis/formacio/curs/200200/master-formacio-permanent-electricitat-electronica-automobil-eltica-2026-27/"'));
   assert.ok(html.includes('h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5'));
-  const experienceStart = html.indexOf('<section id="experience"');
-  const experienceEnd = html.indexOf('<section id="skills"', experienceStart);
-  const experience = html.slice(experienceStart, experienceEnd);
   assert.ok(experience.includes("md:hidden"), "The compact Experience logo should be used below desktop");
   assert.ok(experience.includes("hidden md:block"), "The full-size Experience logo should be inside the desktop card");
   assert.ok(experience.includes("h-12 w-36 px-2.5"), "Desktop Experience logos should use the original card size");
