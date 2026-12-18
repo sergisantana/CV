@@ -1,0 +1,64 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js for CV staging
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Compile LaTeX CVs
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            cv/SergiSantanaCV_EN.tex
+            cv/SergiSantanaCV_ES.tex
+            cv/SergiSantanaCV_CA.tex
+          work_in_root_file_dir: true
+
+      - name: Stage CV PDFs
+        run: node scripts/copy-cvs.mjs
+
+      - name: Install, build, and upload Astro site
+        # This action uploads dist/ with actions/upload-pages-artifact@v3.
+        uses: withastro/action@v3
+        with:
+          node-version: "24"
+
+      - name: Test production output
+        run: |
+          npm test
+          test -s dist/cv-sergi-santana.pdf
+          test -s dist/Sergi_Santana_Ruiz_CV_ES.pdf
+          test -s dist/Sergi_Santana_Ruiz_CV_CA.pdf
+          test "$(cat dist/CNAME)" = "sergisantana.dev"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

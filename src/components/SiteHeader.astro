@@ -1,0 +1,38 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-zinc-200/60 bg-white/80 backdrop-blur-md dark:border-zinc-800/60 dark:bg-zinc-950/80"
+>
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-5 px-6 py-2 sm:px-8">
+    <a
+      href="#top"
+      class="font-semibold tracking-tight text-primary transition-colors hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 dark:hover:text-accent"
+    >
+      Sergi Santana<span class="text-accent">.</span>
+    </a>
+    <div class="flex items-center gap-4 sm:gap-6">
+      <nav aria-label="Main navigation" class="hidden items-center gap-5 text-sm text-stone-600 dark:text-stone-400 sm:flex">
+        <a class="site-nav-link" data-nav-link href="#about">About</a>
+        <a class="site-nav-link" data-nav-link href="#experience">Experience</a>
+        <a class="site-nav-link" data-nav-link href="#skills">Skills</a>
+        <a class="site-nav-link" data-nav-link href="#academy">Academy</a>
+        <a class="site-nav-link" data-nav-link href="#talks">Talks</a>
+        <a class="site-nav-link" data-nav-link href="#contact">Contact</a>
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+  <nav
+    aria-label="Mobile navigation"
+    class="site-mobile-nav mx-auto flex max-w-5xl gap-5 overflow-x-auto px-6 pb-2 text-xs text-stone-600 dark:text-stone-400 sm:hidden"
+  >
+    <a class="site-nav-link shrink-0" data-nav-link href="#about">About</a>
+    <a class="site-nav-link shrink-0" data-nav-link href="#experience">Experience</a>
+    <a class="site-nav-link shrink-0" data-nav-link href="#skills">Skills</a>
+    <a class="site-nav-link shrink-0" data-nav-link href="#academy">Academy</a>
+    <a class="site-nav-link shrink-0" data-nav-link href="#talks">Talks</a>
+    <a class="site-nav-link shrink-0" data-nav-link href="#contact">Contact</a>
+  </nav>
+</header>
