@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
