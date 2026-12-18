@@ -1,11 +1,15 @@
 ---
-import { skillGroups } from "../data/skills";
+import { skillGroups, siteContent } from "../data/content";
 import SectionHeading from "./SectionHeading.astro";
 import SkillMark from "./SkillMark.astro";
 ---
 
 <section id="skills" aria-labelledby="skills-title" class="scroll-mt-20 border-t border-stone-200 pt-4 pb-12 dark:border-stone-800 sm:pt-6 sm:pb-16">
-  <SectionHeading id="skills-title" eyebrow="Technologies" title="Skills" />
+  <SectionHeading
+    id="skills-title"
+    eyebrow={siteContent.sections.skills.eyebrow}
+    title={siteContent.sections.skills.title}
+  />
   <div class="space-y-8">
     {skillGroups.map((group) => (
       <section aria-label={group.title}>

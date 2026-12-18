@@ -1,11 +1,15 @@
 ---
-import { experience } from "../data/experience";
+import { experience, siteContent } from "../data/content";
 import LogoGroup from "./LogoGroup.astro";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section id="experience" aria-labelledby="experience-title" class="scroll-mt-20 border-t border-stone-200 pt-4 pb-12 dark:border-stone-800 sm:pt-6 sm:pb-16">
-  <SectionHeading id="experience-title" eyebrow="Career" title="Experience" />
+  <SectionHeading
+    id="experience-title"
+    eyebrow={siteContent.sections.experience.eyebrow}
+    title={siteContent.sections.experience.title}
+  />
   <div class="experience-timeline space-y-5 md:space-y-6">
     {experience.map((job, index) => (
       <article
@@ -50,10 +54,12 @@ import SectionHeading from "./SectionHeading.astro";
             </div>
           </div>
           <ul class="mt-4">
-            <li class="flex gap-2 text-sm leading-6 text-stone-600 dark:text-stone-400">
-              <span aria-hidden="true" class="mt-0.5 text-zinc-500">•</span>
-              <span>{job.summary}</span>
-            </li>
+            {job.bullets.map((bullet) => (
+              <li class="flex gap-2 text-sm leading-6 text-stone-600 dark:text-stone-400">
+                <span aria-hidden="true" class="mt-0.5 text-zinc-500">{siteContent.experienceLabels.bulletMarker}</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </article>

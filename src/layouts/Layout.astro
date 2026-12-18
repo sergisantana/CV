@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { siteContent } from "../data/content";
 import { withBase } from "../utils/siteUrl";
 
 interface Props {
@@ -8,26 +9,26 @@ interface Props {
 }
 
 const {
-  title = "Sergi Santana — Senior System Software Engineer",
-  description = "Sergi Santana is a Senior System Software Engineer working across automotive platforms, developer tooling, and AI-assisted engineering.",
+  title = siteContent.site.title,
+  description = siteContent.site.description,
 } = Astro.props;
 const canonicalUrl = new URL(withBase(""), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={siteContent.site.language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={description} />
-    <meta name="author" content="Sergi Santana" />
+    <meta name="author" content={siteContent.site.name} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Sergi Santana" />
+    <meta property="og:site_name" content={siteContent.site.name} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -102,20 +103,32 @@ const canonicalUrl = new URL(withBase(""), Astro.site);
         const copyButton = document.querySelector("[data-copy-email]");
         const copyFeedback = document.querySelector("[data-copy-feedback]");
         const copyLabel = copyButton?.querySelector("[data-copy-label]");
-        if (copyButton && copyFeedback && copyLabel) {
+        const copyLabelDefault = copyButton?.dataset.copyLabelDefault;
+        const copyLabelSuccess = copyButton?.dataset.copyLabelSuccess;
+        const copyFeedbackSuccess = copyButton?.dataset.copyFeedbackSuccess;
+        const copyFeedbackError = copyButton?.dataset.copyFeedbackError;
+        if (
+          copyButton &&
+          copyFeedback &&
+          copyLabel &&
+          copyLabelDefault &&
+          copyLabelSuccess &&
+          copyFeedbackSuccess &&
+          copyFeedbackError
+        ) {
           copyButton.addEventListener("click", async () => {
             try {
               await navigator.clipboard.writeText(copyButton.dataset.copyEmail);
-              copyLabel.textContent = "Copied";
-              copyFeedback.textContent = "Email copied to clipboard.";
+              copyLabel.textContent = copyLabelSuccess;
+              copyFeedback.textContent = copyFeedbackSuccess;
               copyButton.dataset.copied = "true";
               window.setTimeout(() => {
-                copyLabel.textContent = "Copy";
+                copyLabel.textContent = copyLabelDefault;
                 copyFeedback.textContent = "";
                 delete copyButton.dataset.copied;
               }, 2200);
             } catch {
-              copyFeedback.textContent = "Copy unavailable. Select the email address to copy it.";
+              copyFeedback.textContent = copyFeedbackError;
             }
           });
         }

@@ -1,4 +1,5 @@
 ---
+import { siteContent } from "../data/content";
 import { withBase } from "../utils/siteUrl";
 ---
 
@@ -9,7 +10,7 @@ import { withBase } from "../utils/siteUrl";
   <button
     class="hero-avatar-trigger group relative block size-full rounded-full"
     type="button"
-    aria-label="Toggle greeting avatar"
+    aria-label={siteContent.avatar.toggleLabel}
     aria-pressed="false"
     data-avatar-trigger
   >
@@ -49,7 +50,7 @@ import { withBase } from "../utils/siteUrl";
       aria-hidden="true"
       data-avatar-greeting
     >
-      Hey! 👋
+      {siteContent.avatar.greeting}
     </span>
   </button>
 </figure>
