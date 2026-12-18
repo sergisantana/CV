@@ -9,12 +9,16 @@ import SectionHeading from "./SectionHeading.astro";
   <SectionHeading id="talks-title" eyebrow="On the record" title="Talks & industry engagement" />
   <div class="grid gap-4">
     {talks.map((talk, index) => (
-      <article
-        class="interactive-card rounded-xl border border-hairline bg-surface p-5 sm:p-6"
+      <div
+        class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4"
         data-reveal
         style={`--reveal-delay: ${Math.min(index, 5) * 70}ms`}
       >
-        <div class="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+        <div class="order-1 flex items-center justify-between gap-3 sm:order-2 sm:flex-col sm:items-end sm:justify-start">
+          <p class="font-mono text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400">{talk.date}</p>
+          {talk.logo.length > 0 && <LogoGroup logo={talk.logo} size="responsive" />}
+        </div>
+        <article class="order-2 interactive-card rounded-xl border border-hairline bg-surface p-5 sm:order-1 sm:p-6">
           <div class="min-w-0">
             <h3 class="text-lg font-semibold leading-6 tracking-tight text-stone-950 dark:text-stone-100 sm:text-xl">
               {talk.event}
@@ -44,41 +48,37 @@ import SectionHeading from "./SectionHeading.astro";
               </ul>
             )}
           </div>
-          <div class="flex flex-col items-start gap-2 border-t border-hairline pt-3 sm:items-end sm:border-0 sm:pt-0">
-            <p class="font-mono text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400">{talk.date}</p>
-            {talk.logo.length > 0 && <LogoGroup logo={talk.logo} size="large" />}
-          </div>
-        </div>
-        {talk.photos && talk.photos.length > 0 && (
-          <div class:list={["mt-5 grid gap-3", talk.photos.length > 1 && "sm:grid-cols-2"]}>
-            {talk.photos.map((photo) => (
-              <figure
-                class:list={[
-                  "overflow-hidden rounded-lg border border-hairline",
-                  photo.aspect === "portrait" && "max-w-sm",
-                ]}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
+          {talk.photos && talk.photos.length > 0 && (
+            <div class:list={["mt-5 grid gap-3", talk.photos.length > 1 && "sm:grid-cols-2"]}>
+              {talk.photos.map((photo) => (
+                <figure
                   class:list={[
-                    "talk-photo w-full object-cover motion-reduce:transition-none",
-                    photo.aspect === "portrait" ? "aspect-[4/5]" : "aspect-video",
+                    "overflow-hidden rounded-lg border border-hairline",
+                    photo.aspect === "portrait" && "max-w-sm",
                   ]}
-                  sizes={
-                    talk.photos.length > 1
-                      ? "(min-width: 640px) 50vw, 100vw"
-                      : photo.aspect === "portrait"
-                        ? "(min-width: 640px) 24rem, 100vw"
-                        : "(min-width: 1024px) 56rem, 100vw"
-                  }
-                />
-                <figcaption class="px-3 py-2 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-      </article>
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    class:list={[
+                      "talk-photo w-full object-cover motion-reduce:transition-none",
+                      photo.aspect === "portrait" ? "aspect-[4/5]" : "aspect-video",
+                    ]}
+                    sizes={
+                      talk.photos.length > 1
+                        ? "(min-width: 640px) 50vw, 100vw"
+                        : photo.aspect === "portrait"
+                          ? "(min-width: 640px) 24rem, 100vw"
+                          : "(min-width: 1024px) 56rem, 100vw"
+                    }
+                  />
+                  <figcaption class="px-3 py-2 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </article>
+      </div>
     ))}
   </div>
 </section>

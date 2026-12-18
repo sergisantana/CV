@@ -5,17 +5,19 @@ import { withBase } from "../utils/siteUrl";
 
 interface Props {
   logo: BrandLogo[];
-  size?: "small" | "regular" | "large";
+  size?: "small" | "regular" | "large" | "responsive";
 }
 
 const { logo, size = "regular" } = Astro.props;
 const markSize = (mark: BrandLogo) => {
+  if (size === "responsive") return "h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5";
   const displaySize = mark.size ?? size;
   if (displaySize === "small") return "h-8 w-20 px-1.5";
   if (displaySize === "large") return "h-12 w-36 px-2.5";
   return "h-10 w-24 px-2";
 };
 const imageSize = (mark: BrandLogo) => {
+  if (size === "responsive") return "max-h-5 sm:max-h-10";
   const displaySize = mark.size ?? size;
   if (displaySize === "small") return "max-h-5";
   if (displaySize === "large") return "max-h-10";
