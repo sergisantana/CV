@@ -214,7 +214,7 @@ test("experience and skills render CV content with linked documentation", () => 
   assert.ok(html.includes('href="https://docs.anthropic.com/"'));
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes('href="https://cms.upc.edu/esp/estudis/formacio/curs/200200/master-formacio-permanent-electricitat-electronica-automobil-eltica-2026-27/"'));
-  assert.ok(html.includes('h-12 w-36 px-2.5'));
+  assert.ok(html.includes('h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5'));
   assert.ok(
     html.indexOf("Senior System Software Engineer") < html.indexOf("Associate Professor"),
     "UPC teaching experience should follow the SEAT role",
@@ -310,9 +310,11 @@ test("academy renders the TFG in Education and links supervised projects", () =>
   assert.ok(academy.includes("Universitat Autònoma de Barcelona (UAB)"));
   assert.ok(academy.includes('src="/CV/images/logos/uab.png"'));
   assert.ok(academy.includes('alt="Universitat Autònoma de Barcelona logo"'));
-  assert.ok(academy.includes("h-12 w-36 px-2.5"), "Academy logos should use the larger Experience logo size");
+  assert.ok(
+    academy.includes("h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5"),
+    "Academy logos should stay compact on mobile and scale up on larger screens",
+  );
   assert.ok(!academy.includes("h-10 w-24 px-2"));
-  assert.ok(!academy.includes("h-8 w-20 px-1.5"));
   const educationStart = academy.indexOf("<article");
   const educationEnd = academy.indexOf("</article>", educationStart);
   const educationCard = academy.slice(educationStart, educationEnd);
@@ -351,9 +353,8 @@ test("talks are rendered from the data collection", () => {
   const talksStart = html.indexOf('<section id="talks"');
   const memEventIndex = html.indexOf("MEMEnginy / UAB", talksStart);
   const memTopicIndex = html.indexOf("Software development and careers in automotive engineering", memEventIndex);
-  const memArticleStart = html.lastIndexOf("<article", memEventIndex);
-  const memArticleEnd = html.indexOf("</article>", memEventIndex);
-  const memArticle = html.slice(memArticleStart, memArticleEnd);
+  const memDateIndex = html.indexOf("2026", talksStart);
+  const memLogoIndex = html.indexOf('src="/CV/images/logos/memenginy.svg"', talksStart);
 
   for (const event of [
     "CASA SEAT / UPF",
@@ -385,7 +386,7 @@ test("talks are rendered from the data collection", () => {
   assert.ok(html.includes('alt="Sergi Santana speaking at the MEMEnginy event at UAB"'));
   assert.ok(html.includes("/CV/_astro/"));
   assert.ok(memEventIndex < memTopicIndex, "Talk card should lead with the event name");
-  assert.ok(memArticle.indexOf("2026") < memArticle.indexOf('src="/CV/images/logos/memenginy.svg"'), "Event logo should follow the year");
+  assert.ok(memDateIndex < memLogoIndex && memLogoIndex < memEventIndex, "Talk metadata and logo should precede the card content");
 });
 
 test("organization logos are local, accessible, and use initials when unavailable", () => {
@@ -425,13 +426,13 @@ test("organization logos are local, accessible, and use initials when unavailabl
   assert.ok(html.includes('alt="Vicente Torns logo"'));
   assert.ok(!html.includes("object-contain grayscale"), "Company, event, and skill logos should retain their original colors");
   const mwcEventIndex = html.indexOf("Mobile World Congress (MWC) Open Innovation Challenge 2025");
-  const mwcCardStart = html.lastIndexOf("<article", mwcEventIndex);
-  const mwcCardEnd = html.indexOf("</article>", mwcEventIndex);
-  const mwcCard = html.slice(mwcCardStart, mwcCardEnd);
-  assert.ok(mwcCard.includes('src="/CV/images/logos/accio.png"'));
-  assert.ok(!mwcCard.includes("MWC Open Innovation Challenge 2025 event logo"));
-  assert.ok(mwcCard.includes("h-12 w-36 px-2.5"), "Talk logos should use the larger Experience logo size");
-  assert.ok(!mwcCard.includes("h-8 w-20 px-1.5"));
+  const mwcLogoIndex = html.indexOf('src="/CV/images/logos/accio.png"');
+  assert.ok(mwcLogoIndex < mwcEventIndex, "Talk logo should sit beside the date outside the content card");
+  assert.ok(!html.includes("MWC Open Innovation Challenge 2025 event logo"));
+  assert.ok(
+    html.includes("h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5"),
+    "Talk logos should stay compact on mobile and scale up on larger screens",
+  );
 });
 
 test("GitHub Pages project base and CV links are included in the Pages output", () => {
