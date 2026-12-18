@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-text: var(--accent-soft-text);
+  --color-accent-border: var(--accent-border);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --surface: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --hairline: #e4e4e7;
+  --border-hover: #71717a;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-soft-text: #4338ca;
+  --accent-border: #c7d2fe;
+  --accent-shadow: rgb(79 70 229 / 10%);
+  --color-stone-50: var(--color-zinc-50);
+  --color-stone-100: var(--color-zinc-100);
+  --color-stone-200: var(--color-zinc-200);
+  --color-stone-300: var(--color-zinc-300);
+  --color-stone-400: var(--color-zinc-400);
+  --color-stone-500: var(--color-zinc-500);
+  --color-stone-600: var(--color-zinc-600);
+  --color-stone-700: var(--color-zinc-700);
+  --color-stone-800: var(--color-zinc-800);
+  --color-stone-900: var(--color-zinc-900);
+  --color-stone-950: var(--color-zinc-950);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #111113;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --hairline: #27272a;
+  --border-hover: #71717a;
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-soft: rgb(30 27 75 / 40%);
+  --accent-soft-text: #a5b4fc;
+  --accent-border: rgb(55 48 163 / 60%);
+  --accent-shadow: rgb(129 140 248 / 12%);
+}
+
+body {
+  min-width: 320px;
+}
+
+.site-mobile-nav {
+  scrollbar-width: none;
+}
+
+.site-mobile-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav-link {
+  position: relative;
+  transition: color 160ms ease;
+}
+
+.site-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible,
+.site-nav-link[aria-current="location"] {
+  color: var(--accent);
+}
+
+.site-nav-link[aria-current="location"] {
+  font-weight: 600;
+}
+
+.site-nav-link:focus-visible {
+  border-radius: 0.125rem;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site-nav-link:hover::after,
+.site-nav-link:focus-visible::after,
+.site-nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.has-reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 360ms ease-out,
+    translate 360ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-reveal [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.experience-timeline {
+  position: relative;
+}
+
+.experience-item {
+  position: relative;
+}
+
+.experience-card {
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  padding: 1.25rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+}
+
+.experience-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 24px var(--accent-shadow);
+  translate: 0 -1px;
+}
+
+@media (min-width: 768px) {
+  .experience-timeline::before {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 15rem;
+    width: 1px;
+    background: var(--hairline);
+    content: "";
+  }
+
+  .experience-item::after {
+    position: absolute;
+    top: 1.55rem;
+    left: 14.625rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid #71717a;
+    border-radius: 50%;
+    background: var(--canvas);
+    content: "";
+  }
+
+  .experience-item.current-role::after {
+    --timeline-pulse-color: rgb(79 70 229 / 18%);
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--timeline-pulse-color);
+  }
+
+  .dark .experience-item.current-role::after {
+    --timeline-pulse-color: rgb(129 140 248 / 22%);
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--timeline-pulse-color);
+  }
+}
+
+.interactive-card {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+}
+
+.interactive-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 24px var(--accent-shadow);
+  translate: 0 -1px;
+}
+
+.talk-photo {
+  transition: transform 350ms ease;
+}
+
+.talk-photo:hover {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-item.current-role::after {
+    animation: timeline-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes timeline-pulse {
+  50% {
+    box-shadow: 0 0 0 6px var(--timeline-pulse-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-link,
+  .site-nav-link::after,
+  .experience-card,
+  .interactive-card,
+  .talk-photo {
+    transition: none;
+  }
+
+  .talk-photo:hover,
+  .experience-card:hover,
+  .interactive-card:hover {
+    transform: none;
+    translate: none;
+  }
+
+  .experience-item.current-role::after {
+    animation: none;
+  }
+}
+
+::selection {
+  background: #d4d4d8;
+  color: #09090b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

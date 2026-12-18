@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Sergi Santana — Senior System Software Engineer",
+  description = "Sergi Santana is a Senior System Software Engineer working across automotive platforms, developer tooling, and AI-assisted engineering.",
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Sergi Santana" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Sergi Santana" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle(
+          "dark",
+          savedTheme ? savedTheme === "dark" : prefersDark,
+        );
+      } catch {
+        document.documentElement.classList.toggle(
+          "dark",
+          window.matchMedia("(prefers-color-scheme: dark)").matches,
+        );
+      }
+    </script>
+  </head>
+  <body id="top" class="bg-canvas text-primary antialiased transition-colors duration-200">
+    <slot />
+    <script is:inline>
+      (() => {
+        const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+        const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+        if ("IntersectionObserver" in window) {
+          const sectionObserver = new IntersectionObserver(
+            (entries) => {
+              const visible = entries.filter((entry) => entry.isIntersecting);
+              if (visible.length === 0) return;
+
+              const anchorY = window.innerHeight * 0.3;
+              const current = visible.sort(
+                (a, b) =>
+                  Math.abs(a.boundingClientRect.top - anchorY) -
+                  Math.abs(b.boundingClientRect.top - anchorY),
+              )[0].target.id;
+
+              navLinks.forEach((link) => {
+                if (link.getAttribute("href") === `#${current}`) {
+                  link.setAttribute("aria-current", "location");
+                } else {
+                  link.removeAttribute("aria-current");
+                }
+              });
+            },
+            { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+          );
+          sections.forEach((section) => sectionObserver.observe(section));
+
+          const revealItems = document.querySelectorAll("[data-reveal]");
+          if (revealItems.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("has-reveal");
+            const revealObserver = new IntersectionObserver(
+              (entries, observer) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+            );
+            revealItems.forEach((item) => revealObserver.observe(item));
+          }
+        }
+
+        const copyButton = document.querySelector("[data-copy-email]");
+        const copyFeedback = document.querySelector("[data-copy-feedback]");
+        const copyLabel = copyButton?.querySelector("[data-copy-label]");
+        if (copyButton && copyFeedback && copyLabel) {
+          copyButton.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(copyButton.dataset.copyEmail);
+              copyLabel.textContent = "Copied";
+              copyFeedback.textContent = "Email copied to clipboard.";
+              copyButton.dataset.copied = "true";
+              window.setTimeout(() => {
+                copyLabel.textContent = "Copy";
+                copyFeedback.textContent = "";
+                delete copyButton.dataset.copied;
+              }, 2200);
+            } catch {
+              copyFeedback.textContent = "Copy unavailable. Select the email address to copy it.";
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
