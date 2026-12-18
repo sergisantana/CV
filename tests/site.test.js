@@ -124,6 +124,7 @@ test("production page has metadata, accessible navigation, and all requested sec
   assert.ok(avatarStart >= 0, "Hero avatar should be rendered");
   const avatarEnd = html.indexOf("</figure>", avatarStart);
   const avatar = html.slice(avatarStart, avatarEnd);
+  assert.ok(avatar.includes("mx-auto aspect-square w-40 sm:w-48"), "Mobile avatar should be centered and scale up on wider phones");
   assert.ok(avatar.includes('aria-label="Toggle greeting avatar"'));
   assert.ok(avatar.includes('aria-pressed="false"'));
   assert.ok(avatar.includes('role="status"'));
