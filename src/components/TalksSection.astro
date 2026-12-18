@@ -1,12 +1,16 @@
 ---
 import { Image } from "astro:assets";
-import { talks } from "../data/talks";
+import { siteContent, talks } from "../data/content";
 import LogoGroup from "./LogoGroup.astro";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section id="talks" aria-labelledby="talks-title" class="scroll-mt-20 border-t border-stone-200 pt-4 pb-12 dark:border-stone-800 sm:pt-6 sm:pb-16">
-  <SectionHeading id="talks-title" eyebrow="On the record" title="Talks & industry engagement" />
+  <SectionHeading
+    id="talks-title"
+    eyebrow={siteContent.sections.talks.eyebrow}
+    title={siteContent.sections.talks.title}
+  />
   <div class="grid gap-4">
     {talks.map((talk, index) => (
       <div
@@ -30,7 +34,7 @@ import SectionHeading from "./SectionHeading.astro";
               )}
               <p class="mt-3 text-xs text-zinc-600 dark:text-zinc-400">{talk.location}</p>
               {talk.links.length > 0 && (
-                <ul class="mt-3 flex flex-wrap gap-2" aria-label={`${talk.event} links`}>
+                <ul class="mt-3 flex flex-wrap gap-2" aria-label={`${talk.event} ${siteContent.talksLabels.links}`}>
                   {talk.links.map((link) => (
                     <li>
                       <a
