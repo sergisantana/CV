@@ -29,12 +29,31 @@ const imageSize = (mark: BrandLogo) => {
       class:list={[
         "flex items-center justify-center rounded-md",
         markSize(mark),
-        mark.surface === "dark"
+        mark.darkSrc
+          ? "bg-white/90 ring-1 ring-stone-200/80 dark:bg-stone-900 dark:ring-stone-700"
+          : mark.surface === "dark"
           ? "bg-stone-900 dark:bg-stone-900"
           : "bg-white/90 ring-1 ring-stone-200/80 dark:bg-white/95 dark:ring-stone-300/70",
       ]}
     >
-      {mark.src && typeof mark.src !== "string" ? (
+      {mark.darkSrc && typeof mark.src === "string" ? (
+        <>
+          <img
+            src={withBase(mark.src)}
+            alt={mark.alt}
+            class:list={["max-w-full object-contain", imageSize(mark), "dark:hidden"]}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={withBase(mark.darkSrc)}
+            alt={mark.alt}
+            class:list={["max-w-full object-contain", imageSize(mark), "hidden dark:block"]}
+            loading="lazy"
+            decoding="async"
+          />
+        </>
+      ) : mark.src && typeof mark.src !== "string" ? (
         <Image
           src={mark.src}
           alt={mark.alt}
