@@ -1,0 +1,81 @@
+---
+import { siteContent } from "../data/content";
+import { stripInlineTextFormatting } from "../utils/inlineText";
+import { withBase } from "../utils/siteUrl";
+import RichText from "./RichText.astro";
+---
+
+<figure
+  class="hero-avatar order-1 mx-auto aspect-square w-40 sm:w-48 md:order-2 md:w-full md:max-w-[19rem]"
+  data-hero-avatar
+>
+  <button
+    class="hero-avatar-trigger group relative block size-full rounded-full"
+    type="button"
+    aria-label={stripInlineTextFormatting(siteContent.avatar.toggleLabel)}
+    aria-pressed="false"
+    data-avatar-trigger
+  >
+    <span
+      class="hero-avatar-frame absolute inset-2 aspect-square overflow-hidden rounded-full bg-surface ring-1 ring-zinc-200/80 transition-colors duration-200 group-hover:ring-indigo-500/40 motion-reduce:transition-none dark:ring-zinc-800 dark:group-hover:ring-indigo-400/40"
+      aria-hidden="true"
+    >
+      <img
+        class="hero-avatar-image absolute inset-0 size-full rounded-full object-cover opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
+        src={withBase("images/avatar-idle.png")}
+        alt=""
+        aria-hidden="true"
+        width="512"
+        height="512"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        data-avatar-idle
+      />
+      <img
+        class="hero-avatar-image absolute inset-0 size-full rounded-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
+        src={withBase("images/avatar-wave.png")}
+        alt=""
+        aria-hidden="true"
+        width="512"
+        height="512"
+        loading="eager"
+        decoding="async"
+        data-avatar-wave
+      />
+    </span>
+    <span
+      class="hero-avatar-greeting pointer-events-none absolute right-0 top-1 z-10 scale-95 rounded-full bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-sm transition-[opacity,transform] duration-300 motion-reduce:transition-none dark:bg-indigo-400 dark:text-zinc-950"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      aria-hidden="true"
+      data-avatar-greeting
+    >
+      <RichText text={siteContent.avatar.greeting} />
+    </span>
+  </button>
+</figure>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>("[data-avatar-trigger]");
+  const idleAvatar = trigger?.querySelector<HTMLImageElement>("[data-avatar-idle]");
+  const waveAvatar = trigger?.querySelector<HTMLImageElement>("[data-avatar-wave]");
+  const greeting = trigger?.querySelector<HTMLElement>("[data-avatar-greeting]");
+
+  if (trigger && idleAvatar && waveAvatar && greeting) {
+    trigger.addEventListener("click", () => {
+      const active = trigger.getAttribute("aria-pressed") !== "true";
+      trigger.setAttribute("aria-pressed", String(active));
+      idleAvatar.classList.toggle("opacity-0", active);
+      idleAvatar.classList.toggle("opacity-100", !active);
+      waveAvatar.classList.toggle("opacity-100", active);
+      waveAvatar.classList.toggle("opacity-0", !active);
+      greeting.classList.toggle("opacity-100", active);
+      greeting.classList.toggle("opacity-0", !active);
+      greeting.classList.toggle("scale-100", active);
+      greeting.classList.toggle("scale-95", !active);
+      greeting.setAttribute("aria-hidden", String(!active));
+    });
+  }
+</script>

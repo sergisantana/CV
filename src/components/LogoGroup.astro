@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import type { BrandLogo } from "../data/brandLogo";
+import { withBase } from "../utils/siteUrl";
+
+interface Props {
+  logo: BrandLogo[];
+  size?: "small" | "regular" | "large" | "responsive";
+}
+
+const { logo, size = "regular" } = Astro.props;
+const markSize = (mark: BrandLogo) => {
+  if (size === "responsive") return "h-8 w-20 px-1.5 sm:h-12 sm:w-36 sm:px-2.5";
+  const displaySize = mark.size ?? size;
+  if (displaySize === "small") return "h-8 w-20 px-1.5";
+  if (displaySize === "large") return "h-12 w-36 px-2.5";
+  return "h-10 w-24 px-2";
+};
+const imageSize = (mark: BrandLogo) => {
+  if (size === "responsive") return "max-h-5 sm:max-h-10";
+  const displaySize = mark.size ?? size;
+  if (displaySize === "small") return "max-h-5";
+  if (displaySize === "large") return "max-h-10";
+  return "max-h-7";
+};
+---
+
+<span class="inline-flex shrink-0 items-center gap-1.5">
+  {logo.map((mark) => (
+    <span
+      class:list={[
+        "flex items-center justify-center rounded-md",
+        markSize(mark),
+        mark.darkSrc
+          ? "bg-white/90 ring-1 ring-stone-200/80 dark:bg-stone-900 dark:ring-stone-700"
+          : mark.surface === "dark"
+          ? "bg-stone-900 dark:bg-stone-900"
+          : "bg-white/90 ring-1 ring-stone-200/80 dark:bg-white/95 dark:ring-stone-300/70",
+      ]}
+    >
+      {mark.darkSrc && typeof mark.src === "string" ? (
+        <>
+          <img
+            src={withBase(mark.src)}
+            alt={mark.alt}
+            class:list={["max-w-full object-contain", imageSize(mark), "dark:hidden"]}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={withBase(mark.darkSrc)}
+            alt={mark.alt}
+            class:list={["max-w-full object-contain", imageSize(mark), "hidden dark:block"]}
+            loading="lazy"
+            decoding="async"
+          />
+        </>
+      ) : mark.src && typeof mark.src !== "string" ? (
+        <Image
+          src={mark.src}
+          alt={mark.alt}
+          width={128}
+          format="webp"
+          quality={78}
+          class:list={["max-w-full object-contain", imageSize(mark)]}
+          loading="lazy"
+        />
+      ) : mark.src ? (
+        <img
+          src={withBase(mark.src)}
+          alt={mark.alt}
+          class:list={["max-w-full object-contain", imageSize(mark)]}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span
+          role="img"
+          aria-label={mark.alt}
+          class="font-mono text-[0.65rem] font-semibold tracking-tight text-stone-700 dark:text-stone-800"
+        >
+          {mark.initials}
+        </span>
+      )}
+    </span>
+  ))}
+</span>

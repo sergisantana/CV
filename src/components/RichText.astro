@@ -1,0 +1,14 @@
+---
+import { parseInlineText } from "../utils/inlineText";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = parseInlineText(text);
+---
+
+{parts.map((part) => (
+  part.strong ? <strong>{part.value}</strong> : part.value
+))}

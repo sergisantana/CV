@@ -1,0 +1,32 @@
+---
+import AboutSection from "../components/AboutSection.astro";
+import AcademySection from "../components/AcademySection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import ExperienceSection from "../components/ExperienceSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SkillsSection from "../components/SkillsSection.astro";
+import TalksSection from "../components/TalksSection.astro";
+import { siteContent } from "../data/content";
+import Layout from "../layouts/Layout.astro";
+import RichText from "../components/RichText.astro";
+---
+
+<Layout>
+  <a
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-stone-950 focus:shadow"
+    href="#main"
+  >
+    <RichText text={siteContent.navigation.skipToContent} />
+  </a>
+  <SiteHeader />
+  <main id="main" class="mx-auto max-w-5xl px-6 sm:px-8">
+    <AboutSection />
+    <ExperienceSection />
+    <SkillsSection />
+    <AcademySection />
+    <TalksSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</Layout>

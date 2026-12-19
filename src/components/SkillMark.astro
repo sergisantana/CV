@@ -1,0 +1,32 @@
+---
+import { withBase } from "../utils/siteUrl";
+
+interface Props {
+  label: string;
+  logo?: string;
+}
+
+const { label, logo } = Astro.props;
+---
+
+{logo ? (
+  <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-stone-200/80 bg-white dark:border-stone-700">
+    <img src={withBase(logo)} alt="" aria-hidden="true" class="size-7 object-contain" loading="lazy" decoding="async" />
+  </span>
+) : (
+  <svg aria-hidden="true" viewBox="0 0 40 40" class="size-10 shrink-0">
+    <rect x="1" y="1" width="38" height="38" rx="10" class="fill-zinc-100 dark:fill-zinc-900" />
+    <text
+      x="20"
+      y="21"
+      text-anchor="middle"
+      dominant-baseline="middle"
+      font-family="ui-monospace, monospace"
+      font-size={label.length > 3 ? "8" : "10"}
+      font-weight="700"
+      class="fill-zinc-800 dark:fill-zinc-200"
+    >
+      {label}
+    </text>
+  </svg>
+)}
