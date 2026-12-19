@@ -16,6 +16,7 @@ export type Experience = {
   company: string;
   dates: string;
   bullets: string[];
+  skills: string[];
   logo: BrandLogo[];
   current?: boolean;
   programLink?: {
@@ -27,8 +28,9 @@ export type Experience = {
 export type Skill = {
   name: string;
   icon: string;
-  url: string;
+  url?: string;
   logo?: string;
+  proficiency?: string;
 };
 
 export type SkillGroup = {
@@ -100,7 +102,7 @@ export const siteContent = {
     name: "Sergi Santana",
     title: "Sergi Santana — Senior System Software Engineer",
     description:
-      "Sergi Santana is a Senior System Software Engineer working across automotive platforms, developer tooling, and AI-assisted engineering.",
+      "Sergi Santana is a Senior System Software Engineer working across automotive platforms and web, developer tooling, and AI-assisted engineering.",
   },
   navigation: {
     mainLabel: "Main navigation",
@@ -119,8 +121,7 @@ export const siteContent = {
     location: "Barcelona, Spain",
     roleTitle: "Senior System Software Engineer",
     tagline: "Automotive Platforms, Tooling & AI",
-    biography:
-      "I build software and platforms for connected vehicles, with 10+ years of experience across Android Automotive (AAOS/AOSP), embedded web platforms, and internal developer tooling. I work across architecture, automation, and AI-assisted engineering to help teams deliver reliable software at scale.",
+    biography:"I build **connected vehicle platforms and apps** on Linux and Android OS, with **10+ years** delivering embedded web and Android software at scale. Focused on **architecture, automation, and AI-assisted engineering** across complex, large-scale teams.",
     currentStackHeading: "Current stack",
     currentStackAriaLabel: "Current technologies",
     downloadCvLabel: "Download CV",
@@ -131,13 +132,14 @@ export const siteContent = {
   },
   sections: {
     experience: { eyebrow: "Career", title: "Experience" },
-    skills: { eyebrow: "Technologies", title: "Skills" },
+    skills: { eyebrow: "Key Technologies", title: "Skills" },
     academy: { eyebrow: "Education & courses", title: "Academy" },
     talks: { eyebrow: "On the record", title: "Talks & industry engagement" },
     contact: { eyebrow: "Get in touch", title: "Contact" },
   },
   experienceLabels: {
     bulletMarker: "•",
+    skills: "Skills",
   },
   academyLabels: {
     supervisedProjects: "Supervised projects",
@@ -161,7 +163,7 @@ export const siteContent = {
   },
   avatar: {
     toggleLabel: "Toggle greeting avatar",
-    greeting: "Hey! 👋",
+    greeting: "Hey! Thanks for visiting! 👋",
   },
   themeToggle: {
     label: "Toggle color theme",
@@ -178,10 +180,12 @@ export const experience: Experience[] = [
     company: "SEAT, S.A. / CUPRA",
     dates: "Jan 2022 — Present",
     bullets: [
-      "Set cross-brand **AOSP platform standards**.",
-      "Build internal tooling and AI-powered automation.",
-      "Improve CI/CD reliability for connected-car software.",
+      "Launched a system-level **Android app** for synchronized audio and ambient lighting during acceleration.",
+      "Designed a scalable **LatinIME** keyboard for multiple vehicle layouts with low complexity.",
+      "Built an AWS vehicle-booking platform with Node.js, Angular and PostgreSQL, improving efficiency by **20%**.",
+      "Shaped the In-Car Apps strategy, mentored five Android interns (all hired full-time), and introduced AI-assisted engineering practices.",
     ],
+    skills: ["Android", "LatinIME", "Node.js", "Angular", "PostgreSQL", "AWS", "AI-assisted engineering"],
     current: true,
     logo: [
       {
@@ -197,7 +201,11 @@ export const experience: Experience[] = [
     subtitle: "Master's in Automotive Electricity and Electronics (ELTICA)",
     company: "Universitat Politècnica de Catalunya (UPC)",
     dates: "Sep 2024 — Present",
-    bullets: ["Teach software development fundamentals and mentor master's students through their final projects."],
+    bullets: [
+      "Teach software development through practical workshops and real-world engineering examples.",
+      "Supervised four Master's projects in software design, implementation, and technical problem-solving.",
+    ],
+    skills: ["Software development", "Programming workshops", "Project supervision", "Technical mentoring"],
     current: true,
     logo: [
       {
@@ -217,8 +225,12 @@ export const experience: Experience[] = [
     company: "Volkswagen Group Services",
     dates: "Mar 2021 — Dec 2021",
     bullets: [
-      "Built in-vehicle web apps for commerce and user onboarding, plus a shared vehicle-signal framework adopted by 30 developers.",
+      "Developed Angular in-car apps for purchases and account creation.",
+      "Built WebSocket vehicle-signal simulators for development and debugging without hardware.",
+      "Created a reusable cross-brand UI and signal framework adopted by 50 developers.",
+      "Integrated third-party APIs and SDKs for authentication and media in embedded browsers.",
     ],
+    skills: ["Angular", "WebSockets", "Vehicle signal simulation", "Reusable UI frameworks", "API & SDK integration", "Embedded browsers"],
     logo: [
       {
         src: "/images/logos/vw-group-services.svg",
@@ -233,8 +245,12 @@ export const experience: Experience[] = [
     company: "Capgemini Engineering",
     dates: "Dec 2017 — Mar 2021",
     bullets: [
-      "Owned a Chromium and JavaScript-based embedded web platform, coordinating architecture, integrations, suppliers, and test automation.",
+      "Led an embedded web platform built on Chromium and JavaScript runtimes running on Linux.",
+      "Defined cross-team platform specifications and engineering contracts, including Node.js audio integration.",
+      "Resolved runtime compatibility issues and coordinated integrations across teams and suppliers.",
+      "Built Python automation to validate platform builds and replace repetitive manual testing.",
     ],
+    skills: ["Chromium", "JavaScript", "Linux", "Node.js", "Python", "System integration", "Test automation"],
     logo: [
       {
         src: "/images/logos/capgemini-engineering.svg",
@@ -249,8 +265,10 @@ export const experience: Experience[] = [
     company: "Vicente Torns",
     dates: "Oct 2015 — Dec 2017",
     bullets: [
-      "Built web applications and database automation to streamline manufacturing, production management, and logistics workflows.",
+      "Built JavaScript and jQuery apps to digitize manufacturing and production workflows.",
+      "Created SQL procedures and Visual Basic tools to improve data integrity and automate logistics.",
     ],
+    skills: ["JavaScript", "jQuery", "SQL", "Visual Basic", "Database automation", "Manufacturing workflows"],
     logo: [
       {
         src: "/images/logos/vicente-torns.png",
@@ -278,58 +296,112 @@ export const currentStack: StackTechnology[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages & runtimes",
+    title: "Programming / Scripting Languages",
     skills: [
-      { name: "Python", icon: "Py", logo: "/images/skills/python.svg", url: "https://docs.python.org/3/" },
-      { name: "JavaScript", icon: "JS", logo: "/images/skills/javascript.svg", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
-      { name: "TypeScript", icon: "TS", logo: "/images/skills/typescript.svg", url: "https://www.typescriptlang.org/docs/" },
       { name: "Kotlin", icon: "Kt", logo: "/images/skills/kotlin.svg", url: "https://kotlinlang.org/docs/home.html" },
       { name: "Java", icon: "Jv", logo: "/images/skills/java.svg", url: "https://docs.oracle.com/en/java/" },
+      { name: "Python", icon: "Py", logo: "/images/skills/python.svg", url: "https://docs.python.org/3/" },
+      { name: "TypeScript", icon: "TS", logo: "/images/skills/typescript.svg", url: "https://www.typescriptlang.org/docs/" },
+      { name: "JavaScript", icon: "JS", logo: "/images/skills/javascript.svg", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
       { name: "Bash", icon: "Sh", logo: "/images/skills/bash.svg", url: "https://www.gnu.org/software/bash/manual/" },
-      { name: "SQL", icon: "SQL", logo: "/images/skills/postgresql.svg", url: "https://www.postgresql.org/docs/current/sql.html" },
-      { name: "Visual Basic", icon: "VB", logo: "/images/skills/dotnet.svg", url: "https://learn.microsoft.com/en-us/dotnet/visual-basic/" },
-      { name: "Node.js", icon: "Node", logo: "/images/skills/node-js.svg", url: "https://nodejs.org/docs/latest/api/" },
-      { name: "V8", icon: "V8", logo: "/images/skills/v8.svg", url: "https://v8.dev/docs" },
+    ],
+  },
+  {
+    title: "Platforms & Automotive",
+    skills: [
+      { name: "Android Automotive", icon: "AAOS", logo: "/images/skills/android.svg", url: "https://source.android.com/docs/automotive" },
+      { name: "AOSP", icon: "AOSP", logo: "/images/skills/android.svg", url: "https://source.android.com/" },
+      { name: "Linux", icon: "Lx", logo: "/images/skills/linux.svg", url: "https://www.kernel.org/doc/html/latest/" },
       { name: "Chromium", icon: "Chr", logo: "/images/skills/chromium.svg", url: "https://www.chromium.org/developers/" },
+      { name: "CAN", icon: "CAN", url: "https://www.can-cia.org/can-knowledge/" },
+      { name: "RSI", icon: "RSI" },
+    ],
+  },
+  {
+    title: "Frontend Frameworks and Tools",
+    skills: [
       { name: "Angular", icon: "Ng", logo: "/images/skills/angular.svg", url: "https://angular.dev/overview" },
-      { name: "jQuery", icon: "JQ", logo: "/images/skills/jquery.svg", url: "https://api.jquery.com/" },
+      { name: "Jetpack Compose", icon: "JC", logo: "/images/skills/android.svg", url: "https://developer.android.com/develop/ui/compose/documentation" },
+      { name: "Astro", icon: "Astro", url: "https://docs.astro.build/" },
+      { name: "Tailwind CSS", icon: "TW", url: "https://tailwindcss.com/docs" },
       { name: "Web APIs", icon: "API", url: "https://developer.mozilla.org/en-US/docs/Web/API" },
     ],
   },
   {
-    title: "Platforms & operating systems",
+    title: "Backend & Databases",
     skills: [
-      { name: "Android", icon: "A", logo: "/images/skills/android.svg", url: "https://developer.android.com/docs" },
-      { name: "Android Automotive OS", icon: "AAOS", logo: "/images/skills/android.svg", url: "https://source.android.com/docs/automotive" },
-      { name: "AOSP", icon: "AOSP", logo: "/images/skills/android.svg", url: "https://source.android.com/" },
-      { name: "Linux", icon: "Lx", logo: "/images/skills/linux.svg", url: "https://www.kernel.org/doc/html/latest/" },
+      { name: "Node.js", icon: "Node", logo: "/images/skills/node-js.svg", url: "https://nodejs.org/docs/latest/api/" },
+      { name: "PostgreSQL", icon: "Pg", logo: "/images/skills/postgresql.svg", url: "https://www.postgresql.org/docs/" },
+      { name: "MySQL", icon: "MySQL", url: "https://dev.mysql.com/doc/" },
+      { name: "SQLite", icon: "SQLite", url: "https://www.sqlite.org/docs.html" },
+      { name: "MongoDB", icon: "Mongo", url: "https://www.mongodb.com/docs/" },
     ],
   },
   {
-    title: "Cloud & CI/CD",
+    title: "Containerization & Cloud",
     skills: [
-      { name: "AWS", icon: "AWS", logo: "/images/skills/aws.svg", url: "https://docs.aws.amazon.com/" },
       { name: "Docker", icon: "Dk", logo: "/images/skills/docker.svg", url: "https://docs.docker.com/" },
-      { name: "CI/CD", icon: "CI", logo: "/images/skills/github-actions.svg", url: "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions" },
-      { name: "Bamboo", icon: "Bm", logo: "/images/skills/bamboo.svg", url: "https://confluence.atlassian.com/bamboo/bamboo-documentation-289276764.html" },
-      { name: "Jenkins", icon: "J", logo: "/images/skills/jenkins.svg", url: "https://www.jenkins.io/doc/" },
-      { name: "GitHub Actions", icon: "GH", logo: "/images/skills/github-actions.svg", url: "https://docs.github.com/en/actions" },
+      { name: "AWS", icon: "AWS", logo: "/images/skills/aws.svg", url: "https://docs.aws.amazon.com/" },
+      { name: "Terraform", icon: "Tf", url: "https://developer.hashicorp.com/terraform/docs" },
     ],
   },
   {
-    title: "Tooling & AI",
+    title: "Observability",
     skills: [
+      { name: "Kibana", icon: "K", url: "https://www.elastic.co/guide/en/kibana/current/index.html" },
+      { name: "New Relic", icon: "NR", url: "https://docs.newrelic.com/" },
+      { name: "Matomo", icon: "M", url: "https://matomo.org/" },
+    ],
+  },
+  {
+    title: "CI/CD & Tooling",
+    skills: [
+      { name: "GitHub Actions", icon: "GH", logo: "/images/skills/github-actions.svg", url: "https://docs.github.com/en/actions" },
+      { name: "Jenkins", icon: "J", logo: "/images/skills/jenkins.svg", url: "https://www.jenkins.io/doc/" },
+      { name: "Bamboo", icon: "Bm", logo: "/images/skills/bamboo.svg", url: "https://confluence.atlassian.com/bamboo/bamboo-documentation-289276764.html" },
       { name: "Git", icon: "Git", logo: "/images/skills/git.svg", url: "https://git-scm.com/doc" },
       { name: "Gradle", icon: "Gr", logo: "/images/skills/gradle.svg", url: "https://docs.gradle.org/current/userguide/userguide.html" },
       { name: "ADB", icon: "ADB", logo: "/images/skills/android.svg", url: "https://developer.android.com/tools/adb" },
-      { name: "Automated testing", icon: "Test", url: "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/testing-with-github-actions" },
-      { name: "REST APIs", icon: "REST", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
+      { name: "Automated Testing", icon: "Test", url: "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/testing-with-github-actions" },
+    ],
+  },
+  {
+    title: "API Standards & Protocols",
+    skills: [
+      { name: "REST", icon: "REST", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
+      { name: "OpenAPI (Swagger)", icon: "OAPI", url: "https://spec.openapis.org/oas/latest.html" },
+      { name: "WebSockets", icon: "WS", url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" },
+      { name: "OAuth 2.0 / JWT", icon: "Auth", url: "https://oauth.net/2/" },
+      { name: "AIDL", icon: "AIDL", logo: "/images/skills/android.svg", url: "https://developer.android.com/develop/background-work/services/aidl" },
+      { name: "JSON-RPC", icon: "RPC", url: "https://www.jsonrpc.org/specification" },
+    ],
+  },
+  {
+    title: "Architecture & Practices",
+    skills: [
+      { name: "System Integration", icon: "SI", url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-integrating-microservices/introduction.html" },
+      { name: "Modular Architecture (MVVM)", icon: "MVVM", url: "https://developer.android.com/topic/architecture" },
+      { name: "Debugging", icon: "Dbg", url: "https://developer.android.com/studio/debug" },
+      { name: "Technical Documentation", icon: "Docs", url: "https://developers.google.com/tech-writing/overview" },
+    ],
+  },
+  {
+    title: "GenAI & AI-Assisted Engineering",
+    skills: [
+      { name: "LLMs", icon: "LLM", url: "https://huggingface.co/docs/transformers/index" },
+      { name: "AI Coding Agents", icon: "AI", url: "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" },
       { name: "GitHub Copilot", icon: "Cop", logo: "/images/skills/github-copilot.svg", url: "https://docs.github.com/en/copilot" },
       { name: "Claude", icon: "Cl", logo: "/images/skills/claude.svg", url: "https://docs.anthropic.com/" },
       { name: "MCP", icon: "MCP", logo: "/images/skills/mcp.svg", url: "https://modelcontextprotocol.io/introduction" },
-      { name: "LLMs", icon: "LLM", url: "https://huggingface.co/docs/transformers/index" },
-      { name: "AI coding agents", icon: "AI", url: "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" },
-      { name: "AI-assisted engineering workflows", icon: "AI", url: "https://docs.github.com/en/copilot" },
+      { name: "Agentic Workflows", icon: "Agent", url: "https://github.github.io/gh-aw/" },
+    ],
+  },
+  {
+    title: "Languages",
+    skills: [
+      { name: "Spanish", icon: "ES", proficiency: "Native" },
+      { name: "Catalan", icon: "CA", proficiency: "Native" },
+      { name: "English", icon: "EN", proficiency: "Professional Working Proficiency" },
     ],
   },
 ];

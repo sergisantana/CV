@@ -26,13 +26,10 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Compile LaTeX CVs
+      - name: Compile English LaTeX CV
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: |
-            cv/SergiSantanaCV_EN.tex
-            cv/SergiSantanaCV_ES.tex
-            cv/SergiSantanaCV_CA.tex
+          root_file: cv/SergiSantanaCV_EN.tex
           work_in_root_file_dir: true
 
       - name: Stage CV PDFs
@@ -48,8 +45,6 @@ jobs:
         run: |
           npm test
           test -s dist/cv-sergi-santana.pdf
-          test -s dist/Sergi_Santana_Ruiz_CV_ES.pdf
-          test -s dist/Sergi_Santana_Ruiz_CV_CA.pdf
           grep -q 'https://sergisantana.github.io/CV/' dist/index.html
           grep -q 'href="/CV/_astro/' dist/index.html
 
