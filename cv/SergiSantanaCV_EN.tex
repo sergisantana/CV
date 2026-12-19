@@ -3,10 +3,10 @@
 % Based on: https://github.com/sb2nov/resume (MIT)
 %------------------------
 
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,10pt]{article}
 
 \usepackage{latexsym}
-\usepackage[left=0.72in, right=0.72in, top=0.62in, bottom=0.65in]{geometry}
+\usepackage[left=0.58in, right=0.58in, top=0.45in, bottom=0.48in]{geometry}
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
@@ -25,7 +25,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\setlength{\footskip}{14pt}
+\setlength{\footskip}{12pt}
 \fancyfoot[R]{\footnotesize\color{Gray} Page \thepage\ of \pageref{LastPage}}
 
 \urlstyle{same}
@@ -35,8 +35,8 @@
 
 %----------SECTIONS FORMATTING----------
 \titleformat{\section}{
-  \vspace{4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
+  \vspace{3pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{1.5pt}]
 
 % Ensure generated PDF is machine readable / ATS parsable
 \pdfgentounicode=1
@@ -47,20 +47,20 @@
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \vspace{1.5pt}\item
+    \begin{tabularx}{\textwidth}[t]{@{} >{\raggedright\arraybackslash}X @{\extracolsep{8pt}} r @{}}
       \textbf{#1} & \textbf{\small #2} \\
       \textit{\small #3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-2pt}
+    \end{tabularx}\vspace{-2pt}
 }
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=4pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=3pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=2.5pt, topsep=3pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.8pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1.5pt}}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,15 +69,16 @@
 
 %----------HEADING----------
 \begin{center}
-    {\Huge \scshape Sergi Santana Ruiz} \\[4pt]
-    {\small Barcelona, Spain} \\[4pt]
+    {\Huge \scshape Sergi Santana Ruiz} \\[2pt]
+    {\small Barcelona, Spain} \\[2pt]
     \small
     \mbox{\raisebox{-0.1\height}\faPhone*\ +34 686 038 997} \quad$\cdot$\quad
-    \mbox{\href{mailto:sergi.santana.ruiz@gmail.com}{\raisebox{-0.15\height}\faEnvelope\ sergi.santana.ruiz@gmail.com}} \\[3pt]
-    \mbox{\href{https://www.linkedin.com/in/sergi-santana-616866bb/}{\raisebox{-0.15\height}\faLinkedin\ linkedin.com/in/sergisantana}} \quad$\cdot$\quad
-    \mbox{\href{https://github.com/sergisantana}{\raisebox{-0.15\height}\faGithub\ github.com/sergisantana}}
+    \mbox{\href{mailto:sergi.santana.ruiz@gmail.com}{\raisebox{-0.15\height}\faEnvelope\ sergi.santana.ruiz@gmail.com}} \\[2pt]
+    \mbox{\href{https://www.linkedin.com/in/sergisantana/}{\raisebox{-0.15\height}\faLinkedin\ linkedin.com/in/sergisantana}} \quad$\cdot$\quad
+    \mbox{\href{https://github.com/sergisantana}{\raisebox{-0.15\height}\faGithub\ github.com/sergisantana}} \quad$\cdot$\quad
+    \mbox{\href{https://sergisantana.github.io/CV/}{\raisebox{-0.15\height}\faGlobe\ sergisantana.github.io/CV}}
 \end{center}
-\vspace{2pt}
+\vspace{-4pt}
 
 %----------SUMMARY----------
 \section{Summary}
@@ -116,7 +117,7 @@
       \resumeItem{\textbf{Web Apps Development:} Developed Angular-based in-car web applications for in-vehicle purchases and user account creation.}
       \resumeItem{\textbf{Developer Tooling:} Built internal vehicle-signal simulation tools using WebSockets, enabling local development, integration, and debugging without physical hardware.}
       \resumeItem{\textbf{Cross-Brand Framework:} Engineered a custom framework with reusable UI components and abstraction layers to read vehicle signals across VW Group brands, used by 50 developers.}
-      \resumeItem{\textbf{Third-Party Integrations:} Integrated external APIs and SDKs—managing authentication, media services, and runtime compatibility within embedded browser environments.}
+      \resumeItem{\textbf{Third-Party Integrations:} Integrated external APIs and SDKs---managing authentication, media services, and runtime compatibility within embedded browser environments.}
     \resumeItemListEnd
 
     \resumeSubheading
@@ -124,7 +125,7 @@
       {Capgemini Engineering}{Barcelona, Spain}
     \resumeItemListStart
       \resumeItem{\textbf{Platform Ownership:} Owned the technical direction of an embedded web application platform built on Chromium and JavaScript runtimes running on Linux.}
-      \resumeItem{\textbf{Architecture \& Specifications:} Defined platform specifications and feature requirements across teams—including Node.js audio integration—translating product needs into clear engineering contracts.}
+      \resumeItem{\textbf{Architecture \& Specifications:} Defined platform specifications and feature requirements across teams---including Node.js audio integration---translating product needs into clear engineering contracts.}
       \resumeItem{\textbf{Integration \& Troubleshooting:} Diagnosed runtime compatibility bottlenecks and coordinated system-level integration across internal engineering teams and external suppliers.}
       \resumeItem{\textbf{Test Automation:} Built a Python automation system to validate platform builds and eliminate repetitive manual testing workflows.}
     \resumeItemListEnd
@@ -150,7 +151,7 @@
 
 %-----------KEY TECHNOLOGIES-----------
 \section{Key Technologies}
-\begin{itemize}[leftmargin=0.0in, label={}, itemsep=2.5pt]
+\begin{itemize}[leftmargin=0.0in, label={}, itemsep=1.8pt]
   \small
   \item{\textbf{Programming / Scripting Languages:} Kotlin, Java, Python, TypeScript, JavaScript, Bash}
   \item{\textbf{Platforms \& Automotive:} Android Automotive, AOSP, Linux, Chromium, CAN, RSI}
