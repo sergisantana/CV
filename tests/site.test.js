@@ -162,16 +162,96 @@ test("experience and skills render CV content with linked documentation", () => 
     "Vicente Torns",
     "Associate Professor",
     "Master&#39;s in Automotive Electricity and Electronics (ELTICA)",
-    "Python",
-    "Android Automotive OS",
-    "Kotlin",
-    "TypeScript",
-    "GitHub Actions",
-    "GitHub Copilot",
-    "MCP",
-    "Claude",
+    "Android Automotive",
+    "CAN",
+    "RSI",
+    "Jetpack Compose",
+    "MySQL",
+    "Terraform",
+    "Kibana",
+    "New Relic",
+    "Matomo",
+    "OpenAPI (Swagger)",
+    "OAuth 2.0 / JWT",
+    "JSON-RPC",
+    "AI Coding Agents",
+    "Agentic Workflows",
   ]) {
     assert.ok(html.includes(item), `Missing portfolio content: ${item}`);
+  }
+
+  for (const group of [
+    "Programming / Scripting Languages",
+    "Platforms & Automotive",
+    "Frontend Frameworks and Tools",
+    "Backend & Databases",
+    "Containerization & Cloud",
+    "Observability",
+    "CI/CD & Tooling",
+    "API Standards & Protocols",
+    "Architecture & Practices",
+    "GenAI & AI-Assisted Engineering",
+    "Languages",
+  ]) {
+    assert.ok(skills.includes(group.replaceAll("&", "&amp;")), `Missing LaTeX skill group: ${group}`);
+  }
+  for (const skill of [
+    "Kotlin",
+    "Java",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Bash",
+    "Android Automotive",
+    "AOSP",
+    "Linux",
+    "Chromium",
+    "CAN",
+    "RSI",
+    "Angular",
+    "Jetpack Compose",
+    "Astro",
+    "Tailwind CSS",
+    "Web APIs",
+    "Node.js",
+    "PostgreSQL",
+    "MySQL",
+    "SQLite",
+    "MongoDB",
+    "Docker",
+    "AWS",
+    "Terraform",
+    "Kibana",
+    "New Relic",
+    "Matomo",
+    "GitHub Actions",
+    "Jenkins",
+    "Bamboo",
+    "Git",
+    "Gradle",
+    "ADB",
+    "Automated Testing",
+    "REST",
+    "OpenAPI (Swagger)",
+    "WebSockets",
+    "OAuth 2.0 / JWT",
+    "AIDL",
+    "JSON-RPC",
+    "System Integration",
+    "Modular Architecture (MVVM)",
+    "Debugging",
+    "Technical Documentation",
+    "LLMs",
+    "AI Coding Agents",
+    "GitHub Copilot",
+    "Claude",
+    "MCP",
+    "Agentic Workflows",
+  ]) {
+    assert.ok(skills.includes(skill.replaceAll("&", "&amp;")), `Missing LaTeX skill: ${skill}`);
+  }
+  for (const language of ["Spanish", "Catalan", "English", "Native", "Professional Working Proficiency"]) {
+    assert.ok(skills.includes(language), `Missing language proficiency: ${language}`);
   }
 
   const seniorRoleStart = experience.indexOf("Senior System Software Engineer");
@@ -181,18 +261,43 @@ test("experience and skills render CV content with linked documentation", () => 
   const bulletListStart = seniorArticle.indexOf('<ul class="mt-4">');
   const bulletListEnd = seniorArticle.indexOf("</ul>", bulletListStart);
   const bulletList = seniorArticle.slice(bulletListStart, bulletListEnd);
-  assert.equal((bulletList.match(/<li\b/g) ?? []).length, 3, "Experience should render every item in the editable bullets array");
-  assert.ok(bulletList.includes("<strong>AOSP platform standards</strong>"), "Inline bold markers should render as strong text");
+  assert.equal((bulletList.match(/<li\b/g) ?? []).length, 4, "Experience should render every item in the editable bullets array");
+  assert.ok(bulletList.includes("<strong>Android app</strong>"), "Inline bold markers should render as strong text");
+  assert.ok(bulletList.includes("<strong>20%</strong>"));
   assert.ok(!bulletList.includes("**"), "Formatting markers should not appear in rendered copy");
   for (const bullet of [
-    "Build internal tooling and AI-powered automation.",
-    "Improve CI/CD reliability for connected-car software.",
+    "Designed a scalable",
+    "vehicle-booking platform",
+    "Shaped the In-Car Apps strategy",
   ]) {
     assert.ok(bulletList.includes(bullet), `Missing experience bullet: ${bullet}`);
   }
 
-  for (const language of ["Spanish", "Catalan", "English"]) {
-    assert.ok(!skills.includes(`>${language}</span>`), `Spoken language should not appear in Skills: ${language}`);
+  const skillListLabels = experience.match(/aria-label="[^"]+ skills"/g) ?? [];
+  assert.equal(skillListLabels.length, 5, "Every experience should include its own skills block");
+  assert.ok(
+    seniorArticle.indexOf('aria-label="Senior System Software Engineer skills"') > bulletListEnd,
+    "The experience skills block should follow its description",
+  );
+  for (const skill of ["LatinIME", "Node.js", "PostgreSQL", "AWS", "AI-assisted engineering"]) {
+    assert.ok(seniorArticle.includes(skill), `Missing SEAT skill: ${skill}`);
+  }
+  for (const [role, expectedSkills] of [
+    ["Associate Professor", ["Programming workshops", "Project supervision", "Technical mentoring"]],
+    ["In-Car Web Applications Engineer", ["Angular", "WebSockets", "API & SDK integration"]],
+    ["WebApp Platform Owner", ["Chromium", "Node.js", "Python", "Test automation"]],
+    ["Software / Web Developer", ["JavaScript", "jQuery", "SQL", "Visual Basic"]],
+  ]) {
+    const roleStart = experience.indexOf(role);
+    const roleArticleStart = experience.lastIndexOf("<article", roleStart);
+    const roleArticleEnd = experience.indexOf("</article>", roleStart);
+    const roleArticle = experience.slice(roleArticleStart, roleArticleEnd);
+    const roleBulletListEnd = roleArticle.indexOf("</ul>");
+    const roleSkillsBlock = roleArticle.indexOf(`aria-label="${role} skills"`);
+    assert.ok(roleSkillsBlock > roleBulletListEnd, `${role} skills should follow its explanation`);
+    for (const skill of expectedSkills) {
+      assert.ok(roleArticle.includes(skill.replaceAll("&", "&amp;")), `Missing ${role} skill: ${skill}`);
+    }
   }
 
   const skillLogos = [
@@ -203,12 +308,9 @@ test("experience and skills render CV content with linked documentation", () => 
     "java.svg",
     "bash.svg",
     "postgresql.svg",
-    "dotnet.svg",
     "node-js.svg",
-    "v8.svg",
     "chromium.svg",
     "angular.svg",
-    "jquery.svg",
     "android.svg",
     "linux.svg",
     "aws.svg",
@@ -226,6 +328,10 @@ test("experience and skills render CV content with linked documentation", () => 
     const file = path.join(dist, "images", "skills", filename);
     assert.ok(readFileSync(file).length > 0, `Missing skill logo: ${filename}`);
     assert.ok(skills.includes(`src="/CV/images/skills/${filename}"`), `Skill logo not rendered: ${filename}`);
+  }
+  for (const link of skills.match(/<a\b[^>]*>/g) ?? []) {
+    assert.ok(link.includes('target="_blank"'), "Skill documentation links should open in a new tab");
+    assert.ok(link.includes('rel="noopener noreferrer"'), "Skill documentation links should be safe");
   }
   const linuxLogo = readFileSync(path.join(dist, "images", "skills", "linux.svg"), "utf8");
   assert.match(linuxLogo, /<title>Tux, the Linux mascot, by Larry Ewing and The GIMP<\/title>/);
@@ -487,7 +593,12 @@ test("GitHub Pages project base and CV links are included in the Pages output", 
   assert.ok(html.includes('href="https://sergisantana.github.io/CV/"'));
   assert.ok(html.includes('href="/CV/cv-sergi-santana.pdf"'));
   const copyScript = readFileSync(path.join(root, "scripts/copy-cvs.mjs"), "utf8");
+  assert.ok(!copyScript.includes("_ES.pdf"));
+  assert.ok(!copyScript.includes("_CA.pdf"));
+  assert.ok(copyScript.includes('"cv/SergiSantanaCV_EN.pdf", "public/Sergi_Santana_Ruiz_CV.pdf"'));
+  const workflow = readFileSync(path.join(root, ".github/workflows/deploy.yml"), "utf8");
+  assert.ok(workflow.includes("root_file: cv/SergiSantanaCV_EN.tex"));
+  assert.ok(!workflow.includes("SergiSantanaCV_ES.tex"));
+  assert.ok(!workflow.includes("SergiSantanaCV_CA.tex"));
   assert.ok(copyScript.includes('"cv/SergiSantanaCV_EN.pdf", "public/cv-sergi-santana.pdf"'));
-  assert.ok(copyScript.includes('"cv/SergiSantanaCV_ES.pdf", "public/Sergi_Santana_Ruiz_CV_ES.pdf"'));
-  assert.ok(copyScript.includes('"cv/SergiSantanaCV_CA.pdf", "public/Sergi_Santana_Ruiz_CV_CA.pdf"'));
 });
